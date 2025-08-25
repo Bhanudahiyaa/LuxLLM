@@ -67,100 +67,36 @@
       /* Chatbot Preview Container - EXACT same as editor */
       .chatbot-preview-container {
         position: relative;
-        height: 600px;
-        background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+        height: 447px;
+        background: transparent;
         border-radius: 12px;
         overflow: hidden;
         margin: 20px 0;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
       }
 
-      /* Background Effects - EXACT same as editor */
-      .background-effects {
-        position: absolute;
-        inset: 0;
-        opacity: 0.1;
-      }
-
-      .background-effects::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(
-          circle at 50% 50%,
-          rgba(59, 130, 246, 0.3),
-          transparent 50%
-        );
-      }
-
-      .floating-orb-1 {
-        position: absolute;
-        top: 40px;
-        left: 40px;
-        width: 80px;
-        height: 80px;
-        background: rgba(96, 165, 250, 0.2);
-        border-radius: 50%;
-        filter: blur(20px);
-        animation: float1 8s ease-in-out infinite;
-      }
-
-      .floating-orb-2 {
-        position: absolute;
-        bottom: 40px;
-        right: 40px;
-        width: 64px;
-        height: 64px;
-        background: rgba(168, 85, 247, 0.2);
-        border-radius: 50%;
-        filter: blur(16px);
-        animation: float2 10s ease-in-out infinite;
-      }
-
-      @keyframes float1 {
-        0%,
-        100% {
-          transform: translate(0, 0);
-        }
-        50% {
-          transform: translate(20px, -15px);
-        }
-      }
-
-      @keyframes float2 {
-        0%,
-        100% {
-          transform: translate(0, 0);
-        }
-        50% {
-          transform: translate(-20px, 10px);
-        }
-      }
-
-      /* Chatbot Widget - EXACT same styling as editor */
+      /* Chatbot Widget - EXACT same as editor */
       .chatbot-widget {
         position: absolute;
         bottom: 16px;
         right: 16px;
-        z-index: 10;
       }
 
       .chatbot-card {
         width: 320px;
         height: 384px;
-        background: rgba(255, 255, 255, 0.9);
+        display: flex;
+        flex-direction: column;
         backdrop-filter: blur(12px);
         border: 1px solid rgba(255, 255, 255, 0.2);
         border-radius: 12px;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-        display: flex;
-        flex-direction: column;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
         transition: all 0.3s ease;
+        overflow: hidden;
       }
 
       .chatbot-card:hover {
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
         transform: translateY(-2px);
-        box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
       }
 
       /* Header - EXACT same as editor */
@@ -174,17 +110,17 @@
         overflow: hidden;
       }
 
-      .header-pattern {
+      .header-background {
         position: absolute;
         inset: 0;
         opacity: 0.2;
         background-image: linear-gradient(
           45deg,
-          rgba(255, 255, 255, 0.1) 25%,
+          currentColor 25%,
           transparent 25%,
           transparent 75%,
-          rgba(255, 255, 255, 0.1) 75%,
-          rgba(255, 255, 255, 0.1)
+          currentColor 75%,
+          currentColor
         );
         background-size: 20px 20px;
         animation: movePattern 20s linear infinite;
@@ -192,10 +128,10 @@
 
       @keyframes movePattern {
         0% {
-          background-position: 0 0;
+          background-position: 0% 0%;
         }
         100% {
-          background-position: 40px 40px;
+          background-position: 100% 100%;
         }
       }
 
@@ -207,7 +143,7 @@
         z-index: 10;
       }
 
-      .avatar {
+      .chatbot-avatar {
         width: 32px;
         height: 32px;
         border-radius: 50%;
@@ -215,17 +151,23 @@
         align-items: center;
         justify-content: center;
         color: white;
-        font-size: 16px;
-        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
-      }
-
-      .bot-info h3 {
-        font-size: 14px;
         font-weight: 600;
-        margin-bottom: 2px;
+        font-size: 14px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        transition: all 0.3s ease;
       }
 
-      .bot-status {
+      .chatbot-avatar:hover {
+        transform: scale(1.1) rotate(5deg);
+      }
+
+      .chatbot-info h3 {
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 4px;
+      }
+
+      .online-status {
         display: flex;
         align-items: center;
         gap: 4px;
@@ -244,42 +186,45 @@
       @keyframes pulse {
         0%,
         100% {
-          opacity: 1;
+          opacity: 0.7;
         }
         50% {
-          opacity: 0.7;
+          opacity: 1;
         }
       }
 
-      .header-buttons {
+      .header-actions {
         display: flex;
         gap: 4px;
         position: relative;
         z-index: 10;
       }
 
-      .header-btn {
+      .action-btn {
         width: 24px;
         height: 24px;
         border: none;
-        background: rgba(255, 255, 255, 0.1);
-        color: white;
-        border-radius: 50%;
-        cursor: pointer;
+        background: transparent;
+        color: inherit;
+        border-radius: 4px;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 12px;
-        transition: all 0.2s ease;
+        cursor: pointer;
+        transition: all 0.3s ease;
       }
 
-      .header-btn:hover {
-        background: rgba(255, 255, 255, 0.2);
+      .action-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
         transform: scale(1.1);
       }
 
-      /* Messages Area - EXACT same as editor */
-      .messages-area {
+      .action-btn:active {
+        transform: scale(0.9);
+      }
+
+      /* Messages - EXACT same as editor */
+      .messages-container {
         flex: 1;
         overflow-y: auto;
         padding: 16px;
@@ -289,44 +234,108 @@
       }
 
       .message {
+        display: flex;
         max-width: 80%;
+        animation: fadeInUp 0.3s ease forwards;
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      .message.bot {
+        justify-content: flex-start;
+      }
+
+      .message.user {
+        justify-content: flex-end;
+      }
+
+      .message-content {
         padding: 12px;
-        border-radius: 8px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-        animation: fadeInUp 0.3s ease;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        font-size: 14px;
+        line-height: 1.4;
+        transition: all 0.3s ease;
+      }
+
+      .message.bot .message-content {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(12px);
+      }
+
+      .message.user .message-content {
+        color: white;
+      }
+
+      .message-content:hover {
+        transform: scale(1.02);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
       }
 
       @keyframes fadeInUp {
-        from {
-          opacity: 0;
-          transform: translateY(10px);
-        }
         to {
           opacity: 1;
           transform: translateY(0);
         }
       }
 
-      .message.bot {
-        align-self: flex-start;
+      /* Typing Indicator - EXACT same as editor */
+      .typing-indicator {
+        display: flex;
+        justify-content: flex-start;
+        animation: fadeInUp 0.3s ease forwards;
+      }
+
+      .typing-dots {
         background: rgba(255, 255, 255, 0.2);
-        backdrop-filter: blur(4px);
+        backdrop-filter: blur(12px);
+        padding: 12px;
+        border-radius: 12px;
+        display: flex;
+        gap: 4px;
+        align-items: center;
       }
 
-      .message.user {
-        align-self: flex-end;
-        color: white;
+      .typing-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        animation: typingDot 1.4s infinite ease-in-out;
       }
 
-      .message-text {
-        font-size: 14px;
-        line-height: 1.4;
+      .typing-dot:nth-child(1) {
+        animation-delay: 0s;
+      }
+      .typing-dot:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .typing-dot:nth-child(3) {
+        animation-delay: 0.4s;
       }
 
-      /* Input Area - EXACT same as editor */
-      .input-area {
+      @keyframes typingDot {
+        0%,
+        60%,
+        100% {
+          transform: translateY(0);
+        }
+        30% {
+          transform: translateY(-10px);
+        }
+      }
+
+      /* Input - EXACT same as editor */
+      .input-container {
         padding: 16px;
         border-top: 1px solid rgba(255, 255, 255, 0.1);
+        transition: background-color 0.3s ease;
+      }
+
+      .input-container:hover {
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .input-wrapper {
         display: flex;
         gap: 8px;
       }
@@ -335,59 +344,70 @@
         flex: 1;
         padding: 12px;
         border: 1px solid rgba(255, 255, 255, 0.2);
-        border-radius: 6px;
+        border-radius: 8px;
         background: rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(4px);
+        backdrop-filter: blur(12px);
         color: inherit;
         font-size: 14px;
-        outline: none;
         transition: all 0.3s ease;
       }
 
       .message-input:focus {
+        outline: none;
         background: rgba(255, 255, 255, 0.2);
         border-color: rgba(255, 255, 255, 0.4);
+        transform: scale(1.02);
+      }
+
+      .message-input::placeholder {
+        color: rgba(255, 255, 255, 0.6);
       }
 
       .send-btn {
-        width: 40px;
-        height: 40px;
+        padding: 12px;
         border: none;
-        border-radius: 6px;
+        border-radius: 8px;
+        background: currentColor;
+        color: white;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
-        color: white;
-        font-size: 16px;
         transition: all 0.3s ease;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
       }
 
       .send-btn:hover {
         transform: scale(1.05);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      .send-btn:active {
+        transform: scale(0.95);
       }
 
       /* Chat Button - EXACT same as editor */
       .chat-button {
         width: 56px;
         height: 56px;
-        border: none;
         border-radius: 50%;
+        border: none;
         cursor: pointer;
-        display: flex;
+        display: none;
         align-items: center;
         justify-content: center;
-        color: white;
-        font-size: 24px;
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
         transition: all 0.3s ease;
         animation: float 3s ease-in-out infinite;
       }
 
       .chat-button:hover {
-        transform: scale(1.1) rotate(5deg);
-        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+        transform: scale(1.1);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+      }
+
+      .chat-button:active {
+        transform: scale(0.9);
       }
 
       @keyframes float {
@@ -398,6 +418,17 @@
         50% {
           transform: translateY(-10px);
         }
+      }
+
+      .chat-button svg {
+        width: 24px;
+        height: 24px;
+        color: white;
+      }
+
+      /* Hidden state */
+      .hidden {
+        display: none !important;
       }
 
       /* Configuration Debug */
@@ -430,49 +461,6 @@
         overflow-x: auto;
         border: 1px solid #e2e8f0;
       }
-
-      /* Hidden state */
-      .hidden {
-        display: none !important;
-      }
-
-      /* Typing Indicator - EXACT same as editor */
-      .typing-indicator .typing-dots {
-        display: flex;
-        gap: 4px;
-        align-items: center;
-      }
-
-      .typing-indicator .dot {
-        width: 8px;
-        height: 8px;
-        background: currentColor;
-        border-radius: 50%;
-        animation: typingDot 1.4s infinite ease-in-out;
-      }
-
-      .typing-indicator .dot:nth-child(1) {
-        animation-delay: 0s;
-      }
-
-      .typing-indicator .dot:nth-child(2) {
-        animation-delay: 0.2s;
-      }
-
-      .typing-indicator .dot:nth-child(3) {
-        animation-delay: 0.4s;
-      }
-
-      @keyframes typingDot {
-        0%,
-        60%,
-        100% {
-          transform: translateY(0);
-        }
-        30% {
-          transform: translateY(-10px);
-        }
-      }
     </style>
   </head>
   <body>
@@ -494,125 +482,220 @@
 
     <!-- Chatbot Preview Container - EXACT same as editor -->
     <div class="chatbot-preview-container">
-      <!-- Background Effects - EXACT same as editor -->
-      <div class="background-effects">
-        <div class="floating-orb-1"></div>
-        <div class="floating-orb-2"></div>
-      </div>
-
-      <!-- Chatbot Widget - EXACT same styling as editor -->
-      <div class="chatbot-widget" id="chatbot-widget">
+      <!-- Chatbot Widget - EXACT same as editor -->
+      <div class="chatbot-widget">
         <!-- Chatbot Card -->
-        <div class="chatbot-card" id="chatbot-card">
-          <!-- Header - EXACT same as editor -->
-          <div class="chatbot-header" id="chatbot-header">
-            <div class="header-pattern"></div>
+        <div id="chatbot-card" class="chatbot-card">
+          <!-- Header -->
+          <div id="chatbot-header" class="chatbot-header">
+            <div class="header-background"></div>
             <div class="header-content">
-              <div class="avatar" id="chatbot-avatar">✨</div>
-              <div class="bot-info">
-                <h3 id="chatbot-name">Loading...</h3>
-                <div class="bot-status">
+              <div id="chatbot-avatar" class="chatbot-avatar"></div>
+              <div class="chatbot-info">
+                <h3 id="chatbot-name">AI Assistant</h3>
+                <div class="online-status">
                   <div class="status-dot"></div>
                   <span>Online</span>
                 </div>
               </div>
             </div>
-            <div class="header-buttons">
-              <button class="header-btn" onclick="minimizeChatbot()">−</button>
-              <button class="header-btn" onclick="closeChatbot()">×</button>
+            <div class="header-actions">
+              <button
+                class="action-btn"
+                onclick="minimizeChatbot()"
+                title="Minimize"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"
+                  />
+                </svg>
+              </button>
+              <button class="action-btn" onclick="closeChatbot()" title="Close">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M18 6L6 18M6 6l12 12" />
+                </svg>
+              </button>
             </div>
           </div>
 
-          <!-- Messages Area - EXACT same as editor -->
-          <div class="messages-area" id="messages-area">
-            <div class="message bot" id="welcome-message">
-              <div class="message-text">Loading...</div>
+          <!-- Messages -->
+          <div id="messages-container" class="messages-container">
+            <div class="message bot">
+              <div id="welcome-message" class="message-content">
+                <span class="message-text"
+                  >Hello! I'm your AI assistant. How can I help you today?</span
+                >
+              </div>
             </div>
           </div>
 
-          <!-- Input Area - EXACT same as editor -->
-          <div class="input-area">
-            <input
-              type="text"
-              class="message-input"
-              id="message-input"
-              placeholder="Type your message..."
-              onkeypress="handleKeyPress(event)"
-            />
-            <button class="send-btn" id="send-btn" onclick="sendMessage()">
-              ➤
-            </button>
+          <!-- Typing Indicator -->
+          <div id="typing-indicator" class="typing-indicator hidden">
+            <div class="typing-dots">
+              <div class="typing-dot"></div>
+              <div class="typing-dot"></div>
+              <div class="typing-dot"></div>
+            </div>
+          </div>
+
+          <!-- Input -->
+          <div class="input-container">
+            <div class="input-wrapper">
+              <input
+                id="message-input"
+                type="text"
+                class="message-input"
+                placeholder="Type your message..."
+                onkeypress="handleKeyPress(event)"
+              />
+              <button id="send-btn" class="send-btn" onclick="sendMessage()">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
 
-        <!-- Chat Button - EXACT same as editor -->
-        <button
-          class="chat-button"
-          id="chat-button"
-          onclick="showChatbot()"
-          style="display: none"
-        >
-          💬
+        <!-- Chat Button -->
+        <button id="chat-button" class="chat-button" onclick="showChatbot()">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+            />
+          </svg>
         </button>
       </div>
     </div>
 
     <!-- Configuration Debug -->
-    <div class="config-debug" id="config-debug" style="display: none">
-      <h2>Configuration Debug</h2>
-      <p>This shows the exact configuration being used for your chatbot:</p>
-      <div class="config-code" id="config-debug-code">
-        <!-- Configuration will be displayed here -->
-      </div>
+    <div id="config-debug" class="config-debug" style="display: none">
+      <h2>Current Configuration</h2>
+      <p>This shows the exact configuration being used by your chatbot:</p>
+      <pre id="config-debug-code" class="config-code"></pre>
     </div>
 
     <script>
-      // Global variables
-      let chatbotConfig = null;
-      let messages = [
-        {
-          id: "1",
-          text: "Hello! How can I help you today?",
-          isBot: true,
-          timestamp: new Date(),
-        },
-      ];
-      let isTyping = false;
+      // EXACT same configuration structure as ChatbotPreview component
+      let chatbotConfig = {
+        name: "AI Assistant",
+        theme: "modern",
+        primaryColor: "#10b981", // This will be mapped to userMsgColor
+        accentColor: "#34d399",
+        backgroundColor: "#1f2937", // This will be mapped to chatBgColor
+        textColor: "#f9fafb", // This will be mapped to botMsgColor
+        borderRadius: 12,
+        fontSize: 14,
+        fontFamily: "Inter",
+        position: "bottom-right",
+        welcomeMessage:
+          "Hello! I'm your AI assistant. How can I help you today?",
+        systemPrompt: "You are a helpful AI assistant.",
+        placeholder: "Type your message...",
+        avatar: "/avatars/assistant.png",
+        showTypingIndicator: true,
+        enableSounds: false,
+        animationSpeed: "normal",
+      };
 
-      // Function to load the chatbot demo with EXACT same styling
-      function loadChatbotDemo() {
-        // Get the current chatbot configuration from localStorage or use defaults
-        try {
-          const exportConfig = localStorage.getItem("exportChatbotConfig");
-          if (exportConfig) {
-            chatbotConfig = JSON.parse(exportConfig);
+      // Load configuration from URL parameters (same as editor)
+      function loadConfiguration() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const configParam = urlParams.get("config");
+
+        if (configParam) {
+          try {
+            const decodedConfig = JSON.parse(decodeURIComponent(configParam));
+
+            // Map editor configuration to demo website configuration
+            const mappedConfig = {
+              name: decodedConfig.name || chatbotConfig.name,
+              primaryColor:
+                decodedConfig.userMsgColor || chatbotConfig.primaryColor,
+              backgroundColor:
+                decodedConfig.chatBgColor || chatbotConfig.backgroundColor,
+              textColor: decodedConfig.botMsgColor || chatbotConfig.textColor,
+              borderRadius:
+                decodedConfig.borderRadius || chatbotConfig.borderRadius,
+              fontSize: decodedConfig.fontSize || chatbotConfig.fontSize,
+              fontFamily: decodedConfig.fontFamily || chatbotConfig.fontFamily,
+              welcomeMessage:
+                decodedConfig.welcomeMessage || chatbotConfig.welcomeMessage,
+              placeholder:
+                decodedConfig.placeholder || chatbotConfig.placeholder,
+              avatar: decodedConfig.avatar || chatbotConfig.avatar,
+            };
+
+            chatbotConfig = { ...chatbotConfig, ...mappedConfig };
+            console.log("🎯 Loaded configuration from URL:", chatbotConfig);
+          } catch (error) {
+            console.error("Failed to parse configuration:", error);
           }
-        } catch (error) {
-          console.log("No chatbot configuration found, using defaults");
-        }
+        } else {
+          // Load from localStorage if available (same as editor)
+          let savedConfig = localStorage.getItem("chatbotConfig");
+          if (!savedConfig) {
+            // Also check for export configuration
+            savedConfig = localStorage.getItem("exportChatbotConfig");
+            if (savedConfig) {
+              // Clear export config after loading to avoid conflicts
+              localStorage.removeItem("exportChatbotConfig");
+            }
+          }
 
-        // Default configuration if none found
-        if (!chatbotConfig) {
-          chatbotConfig = {
-            name: "Demo AI Assistant",
-            systemPrompt:
-              "You are a helpful AI assistant for LuxLLM. Help visitors learn about our chatbot platform and answer their questions.",
-            userMsgColor: "#10b981",
-            chatBgColor: "#ffffff",
-            chatBorderColor: "#e5e7eb",
-            botMsgColor: "#1f2937",
-            welcomeMessage:
-              "Hello! I'm your AI assistant. How can I help you today?",
-            placeholder: "Type your message...",
-            borderRadius: 12,
-            fontSize: 14,
-            fontFamily: "Inter",
-            theme: "modern",
-            position: "bottom-right",
-            showTypingIndicator: true,
-            enableSounds: false,
-            animationSpeed: "normal",
-          };
+          if (savedConfig) {
+            try {
+              const parsedConfig = JSON.parse(savedConfig);
+
+              // Map editor configuration to demo website configuration
+              const mappedConfig = {
+                name: parsedConfig.name || chatbotConfig.name,
+                primaryColor:
+                  parsedConfig.userMsgColor || chatbotConfig.primaryColor,
+                backgroundColor:
+                  parsedConfig.chatBgColor || chatbotConfig.backgroundColor,
+                textColor: parsedConfig.botMsgColor || chatbotConfig.textColor,
+                borderRadius:
+                  parsedConfig.borderRadius || chatbotConfig.borderRadius,
+                fontSize: parsedConfig.fontSize || chatbotConfig.fontSize,
+                fontFamily: parsedConfig.fontFamily || chatbotConfig.fontFamily,
+                welcomeMessage:
+                  parsedConfig.welcomeMessage || chatbotConfig.welcomeMessage,
+                placeholder:
+                  parsedConfig.placeholder || chatbotConfig.placeholder,
+                avatar: parsedConfig.avatar || chatbotConfig.avatar,
+              };
+
+              chatbotConfig = { ...chatbotConfig, ...mappedConfig };
+              console.log(
+                "🎯 Loaded configuration from localStorage:",
+                chatbotConfig
+              );
+            } catch (error) {
+              console.error("Failed to parse localStorage config:", error);
+            }
+          }
         }
 
         // Apply EXACT same styling as ChatbotPreview component
@@ -636,24 +719,31 @@
         const chatButton = document.getElementById("chat-button");
 
         // Header styling - EXACT same as editor
-        header.style.backgroundColor = chatbotConfig.userMsgColor + "20";
-        header.style.color = chatbotConfig.userMsgColor;
+        header.style.backgroundColor = chatbotConfig.primaryColor + "20";
+        header.style.color = chatbotConfig.textColor;
 
         // Card styling - EXACT same as editor
-        card.style.backgroundColor = chatbotConfig.chatBgColor + "E6";
+        card.style.backgroundColor = chatbotConfig.backgroundColor + "E6";
         card.style.borderRadius = chatbotConfig.borderRadius + "px";
-        card.style.color = chatbotConfig.botMsgColor;
+        card.style.color = chatbotConfig.textColor;
         card.style.fontSize = chatbotConfig.fontSize + "px";
         card.style.fontFamily = chatbotConfig.fontFamily;
 
         // Avatar styling - EXACT same as editor
-        avatar.style.backgroundColor = chatbotConfig.userMsgColor;
+        avatar.style.backgroundColor = chatbotConfig.primaryColor;
+
+        // Display avatar image if available
+        if (chatbotConfig.avatar) {
+          avatar.innerHTML = `<img src="${chatbotConfig.avatar}" style="width:100%;height:100%;object-fit:cover;" alt="Avatar">`;
+        } else {
+          avatar.innerHTML = "✨";
+        }
 
         // Name styling - EXACT same as editor
         name.textContent = chatbotConfig.name;
 
         // Welcome message styling - EXACT same as editor
-        welcomeMessage.style.color = chatbotConfig.botMsgColor;
+        welcomeMessage.style.color = chatbotConfig.textColor;
         welcomeMessage.style.borderRadius =
           chatbotConfig.borderRadius * 0.8 + "px";
         welcomeMessage.querySelector(".message-text").textContent =
@@ -661,15 +751,21 @@
 
         // Input styling - EXACT same as editor
         input.style.borderRadius = chatbotConfig.borderRadius * 0.6 + "px";
-        input.style.color = chatbotConfig.botMsgColor;
+        input.style.color = chatbotConfig.textColor;
+        input.style.backgroundColor = "rgba(255, 255, 255, 0.1)";
+        input.style.border = "1px solid rgba(255, 255, 255, 0.2)";
+        input.style.backdropFilter = "blur(12px)";
         input.placeholder = chatbotConfig.placeholder;
 
         // Send button styling - EXACT same as editor
-        sendBtn.style.backgroundColor = chatbotConfig.userMsgColor;
+        sendBtn.style.backgroundColor = chatbotConfig.primaryColor;
         sendBtn.style.borderRadius = chatbotConfig.borderRadius * 0.6 + "px";
+        sendBtn.style.color = "white";
+        sendBtn.style.border = "none";
+        sendBtn.style.boxShadow = "0 4px 6px -1px rgba(0, 0, 0, 0.1)";
 
         // Chat button styling - EXACT same as editor
-        chatButton.style.backgroundColor = chatbotConfig.userMsgColor;
+        chatButton.style.backgroundColor = chatbotConfig.primaryColor;
       }
 
       // Show configuration debug
@@ -704,9 +800,10 @@
         }
       }
 
-      function sendMessage() {
+      async function sendMessage() {
         const input = document.getElementById("message-input");
         const message = input.value.trim();
+
         if (!message) return;
 
         // Add user message
@@ -718,107 +815,90 @@
           showTypingIndicator();
         }
 
-        // Call your real AI API
-        callAIAPI(message);
-      }
-
-      async function callAIAPI(userMessage) {
         try {
-          // Generate embed code for API call
-          const embedCode = "demo-" + Date.now();
+          // Simulate AI response (same as editor)
+          const response = await simulateAIResponse(message);
 
-          // Call your public chat API
-          const response = await fetch(
-            "https://lux-llm-prod.vercel.app/api/public-chat",
-            {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify({
-                message: userMessage,
-                embedCode: embedCode,
-                sessionId: "demo-session-" + Date.now(),
-              }),
-            }
-          );
+          // Hide typing indicator
+          hideTypingIndicator();
 
-          const data = await response.json();
-
-          // Remove typing indicator
-          if (chatbotConfig.showTypingIndicator) {
-            hideTypingIndicator();
-          }
-
-          // Add AI response
-          if (data.message) {
-            addMessage(data.message, true);
-          } else {
-            addMessage(
-              "Sorry, I encountered an error. Please try again.",
-              true
-            );
-          }
+          // Add bot response
+          addMessage(response, true);
         } catch (error) {
-          console.error("AI API error:", error);
-
-          // Remove typing indicator
-          if (chatbotConfig.showTypingIndicator) {
-            hideTypingIndicator();
-          }
-
-          addMessage("Sorry, I encountered an error. Please try again.", true);
-        }
-      }
-
-      function showTypingIndicator() {
-        const messagesArea = document.getElementById("messages-area");
-        const typingDiv = document.createElement("div");
-        typingDiv.id = "typing-indicator";
-        typingDiv.className = "message bot typing-indicator";
-        typingDiv.style.color = chatbotConfig.botMsgColor;
-        typingDiv.style.borderRadius = chatbotConfig.borderRadius * 0.8 + "px";
-
-        typingDiv.innerHTML = `
-                <div class="message-text">
-                    <div class="typing-dots">
-                        <div class="dot"></div>
-                        <div class="dot"></div>
-                        <div class="dot"></div>
-                    </div>
-                </div>
-            `;
-
-        messagesArea.appendChild(typingDiv);
-        messagesArea.scrollTop = messagesArea.scrollHeight;
-      }
-
-      function hideTypingIndicator() {
-        const typing = document.getElementById("typing-indicator");
-        if (typing) {
-          typing.remove();
+          console.error("Error getting AI response:", error);
+          hideTypingIndicator();
+          addMessage(
+            "I apologize, but I'm having trouble connecting. Please try again.",
+            true
+          );
         }
       }
 
       function addMessage(text, isBot) {
-        const messagesArea = document.getElementById("messages-area");
+        const messagesContainer = document.getElementById("messages-container");
         const messageDiv = document.createElement("div");
         messageDiv.className = `message ${isBot ? "bot" : "user"}`;
-        messageDiv.style.color = isBot ? chatbotConfig.botMsgColor : "white";
-        messageDiv.style.backgroundColor = isBot
-          ? "rgba(255, 255, 255, 0.2)"
-          : chatbotConfig.userMsgColor;
-        messageDiv.style.borderRadius = chatbotConfig.borderRadius * 0.8 + "px";
 
-        messageDiv.innerHTML = `<div class="message-text">${text}</div>`;
-        messagesArea.appendChild(messageDiv);
-        messagesArea.scrollTop = messagesArea.scrollHeight;
+        const messageContent = document.createElement("div");
+        messageContent.className = "message-content";
+        messageContent.textContent = text;
+
+        // Apply message styling - EXACT same as editor
+        if (isBot) {
+          messageContent.style.backgroundColor = "rgba(255, 255, 255, 0.2)";
+          messageContent.style.color = chatbotConfig.textColor;
+        } else {
+          messageContent.style.backgroundColor = chatbotConfig.primaryColor;
+          messageContent.style.color = "white";
+        }
+
+        messageContent.style.borderRadius =
+          chatbotConfig.borderRadius * 0.8 + "px";
+
+        messageDiv.appendChild(messageContent);
+        messagesContainer.appendChild(messageDiv);
+
+        // Scroll to bottom
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
       }
 
-      // Load chatbot when page loads
-      document.addEventListener("DOMContentLoaded", function () {
-        loadChatbotDemo();
-      });
+      function showTypingIndicator() {
+        const typingIndicator = document.getElementById("typing-indicator");
+        typingIndicator.classList.remove("hidden");
+      }
+
+      function hideTypingIndicator() {
+        const typingIndicator = document.getElementById("typing-indicator");
+        typingIndicator.classList.add("hidden");
+      }
+
+      async function simulateAIResponse(userMessage) {
+        // Simulate API delay
+        await new Promise(resolve =>
+          setTimeout(resolve, 1000 + Math.random() * 1000)
+        );
+
+        // Simple response logic based on user message
+        const lowerMessage = userMessage.toLowerCase();
+
+        if (lowerMessage.includes("hello") || lowerMessage.includes("hi")) {
+          return "Hello! How can I assist you today?";
+        } else if (lowerMessage.includes("help")) {
+          return "I'm here to help! What would you like to know?";
+        } else if (lowerMessage.includes("thank")) {
+          return "You're welcome! Is there anything else I can help you with?";
+        } else if (
+          lowerMessage.includes("bye") ||
+          lowerMessage.includes("goodbye")
+        ) {
+          return "Goodbye! Feel free to come back if you need anything else.";
+        } else {
+          return "That's interesting! Tell me more about that.";
+        }
+      }
+
+      // Initialize chatbot when page loads
+      document.addEventListener("DOMContentLoaded", loadConfiguration);
     </script>
   </body>
 </html>

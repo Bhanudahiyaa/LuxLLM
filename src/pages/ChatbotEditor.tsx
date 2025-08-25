@@ -347,36 +347,36 @@ export function ChatbotEditor() {
               Chatbot Editor
             </h1>
           </div>
-                      <p className="text-muted-foreground mt-2 font-thin">
-              Customize the UI appearance of your agent
-            </p>
-            <div className="flex items-center gap-3 mt-6">
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => navigate("/build")}
-                className="text-muted-foreground hover:text-foreground"
-              >
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Back to Build
-              </Button>
-              <Button
-                onClick={handleSubmit(onSubmit)}
-                disabled={saving}
-                className="w-fit"
-              >
-                <Palette className="w-4 h-4 mr-2" />
-                Design & Preview
-              </Button>
-              <Button
-                onClick={() => setExportModalOpen(true)}
-                variant="outline"
-                className="w-fit"
-              >
-                <Download className="w-4 h-4 mr-2" />
-                Export Code
-              </Button>
-            </div>
+          <p className="text-muted-foreground mt-2 font-thin">
+            Customize the UI appearance of your agent
+          </p>
+          <div className="flex items-center gap-3 mt-6">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => navigate("/build")}
+              className="text-muted-foreground hover:text-foreground"
+            >
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back to Build
+            </Button>
+            <Button
+              onClick={handleSubmit(onSubmit)}
+              disabled={saving}
+              className="w-fit"
+            >
+              <Palette className="w-4 h-4 mr-2" />
+              Design & Preview
+            </Button>
+            <Button
+              onClick={() => setExportModalOpen(true)}
+              variant="outline"
+              className="w-fit"
+            >
+              <Download className="w-4 h-4 mr-2" />
+              Export Code
+            </Button>
+          </div>
         </div>
 
         {/* Main Content */}
@@ -393,7 +393,7 @@ export function ChatbotEditor() {
                   <Bot size={20} />
                 </div>
               </div>
-              
+
               {/* Tabs */}
               <div className="flex space-x-1 mb-6 p-1 bg-muted/20 rounded-lg">
                 <button className="px-3 py-2 text-sm rounded-md bg-muted/50 text-muted-foreground">
@@ -414,7 +414,10 @@ export function ChatbotEditor() {
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
                   {/* Display Name */}
                   <div>
-                    <Label htmlFor="name" className="text-sm font-medium text-foreground mb-2 block">
+                    <Label
+                      htmlFor="name"
+                      className="text-sm font-medium text-foreground mb-2 block"
+                    >
                       Chatbot Name
                     </Label>
                     <div className="flex items-center space-x-2">
@@ -436,7 +439,10 @@ export function ChatbotEditor() {
                   {/* Color Customization */}
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <Label htmlFor="user_msg_color" className="text-sm font-medium text-foreground mb-2 block">
+                      <Label
+                        htmlFor="user_msg_color"
+                        className="text-sm font-medium text-foreground mb-2 block"
+                      >
                         Primary Color
                       </Label>
                       <div className="flex space-x-2">
@@ -453,7 +459,10 @@ export function ChatbotEditor() {
                       </div>
                     </div>
                     <div>
-                      <Label htmlFor="chat_bg" className="text-sm font-medium text-foreground mb-2 block">
+                      <Label
+                        htmlFor="chat_bg"
+                        className="text-sm font-medium text-foreground mb-2 block"
+                      >
                         Background Color
                       </Label>
                       <div className="flex space-x-2">
@@ -473,7 +482,10 @@ export function ChatbotEditor() {
 
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <Label htmlFor="border_color" className="text-sm font-medium text-foreground mb-2 block">
+                      <Label
+                        htmlFor="border_color"
+                        className="text-sm font-medium text-foreground mb-2 block"
+                      >
                         Text Color
                       </Label>
                       <div className="flex space-x-2">
@@ -490,7 +502,10 @@ export function ChatbotEditor() {
                       </div>
                     </div>
                     <div>
-                      <Label htmlFor="border_radius" className="text-sm font-medium text-foreground mb-2 block">
+                      <Label
+                        htmlFor="border_radius"
+                        className="text-sm font-medium text-foreground mb-2 block"
+                      >
                         Border Radius
                       </Label>
                       <div className="flex items-center space-x-2">
@@ -501,14 +516,19 @@ export function ChatbotEditor() {
                           defaultValue="12"
                           className="flex-1"
                         />
-                        <span className="text-sm text-muted-foreground w-12">12px</span>
-                        </div>
+                        <span className="text-sm text-muted-foreground w-12">
+                          12px
+                        </span>
+                      </div>
                     </div>
                   </div>
 
                   {/* System Prompt */}
                   <div>
-                    <Label htmlFor="system_prompt" className="text-sm font-medium text-foreground mb-2 block">
+                    <Label
+                      htmlFor="system_prompt"
+                      className="text-sm font-medium text-foreground mb-2 block"
+                    >
                       System Prompt
                     </Label>
                     <Textarea
@@ -530,7 +550,7 @@ export function ChatbotEditor() {
             </motion.article>
           </div>
 
-                    {/* Right Panel - Live Preview */}
+          {/* Right Panel - Live Preview */}
           <div className="space-y-6">
             {/* Live Preview */}
             <motion.article className="group relative rounded-2xl border bg-card/20 text-card-foreground p-6 shadow-sm hover:shadow-md transition">
@@ -542,7 +562,7 @@ export function ChatbotEditor() {
                   <MessageCircle size={20} />
                 </div>
               </div>
-              
+
               <p className="text-sm font-thin text-muted-foreground mb-4">
                 See your changes in real-time
               </p>

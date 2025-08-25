@@ -280,83 +280,221 @@ export default function ExportPage() {
   const generateScriptEmbed = () => {
     if (!chatbotConfig) return "";
 
-    // Generate a simple script tag that loads the embed script with configuration
-    // Map to match the embed script interface (CORRECT mapping)
-    const configParam = encodeURIComponent(
-      JSON.stringify({
-        name: chatbotConfig.name,
-        systemPrompt: chatbotConfig.systemPrompt,
-        avatar: chatbotConfig.avatar || "",
-        // Map colors to match embed script interface (CORRECT mapping)
-        primaryColor: chatbotConfig.userMsgColor, // userMsgColor → primaryColor (headers, buttons)
-        backgroundColor: chatbotConfig.chatBgColor, // chatBgColor → backgroundColor (chat background)
-        accentColor: chatbotConfig.chatBorderColor, // chatBorderColor → accentColor (borders, secondary)
-        textColor: chatbotConfig.botMsgColor, // botMsgColor → textColor (text content)
-        // Keep other properties
-        welcomeMessage: chatbotConfig.welcomeMessage,
-        placeholder: chatbotConfig.placeholder,
-        borderRadius: chatbotConfig.borderRadius || 12,
-        fontSize: chatbotConfig.fontSize || 14,
-        fontFamily: chatbotConfig.fontFamily || "Inter",
-        theme: chatbotConfig.theme || "modern",
-        // Add missing properties that ChatbotPreview expects
-        position: "bottom-right",
-        showTypingIndicator: true,
-        enableSounds: false,
-        animationSpeed: "normal",
-      })
-    );
+    // Generate a compact, single-line script embed
+    const config = {
+      name: chatbotConfig.name,
+      avatar: chatbotConfig.avatar || "",
+      primaryColor: chatbotConfig.userMsgColor,
+      backgroundColor: chatbotConfig.chatBgColor,
+      textColor: chatbotConfig.botMsgColor,
+      welcomeMessage: chatbotConfig.welcomeMessage,
+      placeholder: chatbotConfig.placeholder,
+      borderRadius: chatbotConfig.borderRadius || 12,
+      fontSize: chatbotConfig.fontSize || 14,
+      fontFamily: chatbotConfig.fontFamily || "Inter",
+    };
 
-    console.log("🔧 Generating embed script with config:", {
-      embedCode: embedCode || "default",
-      config: JSON.parse(decodeURIComponent(configParam)),
-    });
-
-    return `<script src="https://lux-llm-prod.vercel.app/api/embed-script/${
-      embedCode || "default"
-    }?config=${configParam}" async></script>`;
+    return `<script>(function(){const c=${JSON.stringify(
+      config
+    )};const d=document.createElement('div');d.style.cssText='position:fixed;bottom:16px;right:16px;z-index:9999;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;';document.body.appendChild(d);d.innerHTML='<div style="position:relative;"><div style="width:320px;height:384px;display:flex;flex-direction:column;backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.2);border-radius:'+c.borderRadius+'px;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);transition:all 0.3s ease;overflow:hidden;background-color:'+c.backgroundColor+'E6;color:'+c.textColor+';font-size:'+c.fontSize+'px;font-family:'+c.fontFamily+';"><div style="display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid rgba(255,255,255,0.1);position:relative;overflow:hidden;background-color:'+c.primaryColor+'20;color:'+c.textColor+';"><div style="position:absolute;inset:0;opacity:0.2;background-image:linear-gradient(45deg,currentColor 25%,transparent 25%,transparent 75%,currentColor 75%,currentColor);background-size:20px 20px;animation:movePattern 20s linear infinite;"></div><div style="display:flex;align-items:center;gap:12px;position:relative;z-index:10;"><div style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:14px;border:2px solid rgba(255,255,255,0.3);background-color:'+c.primaryColor+';transition:all 0.3s ease;overflow:hidden;">'+(c.avatar?'<img src="'+c.avatar+'" style="width:100%;height:100%;object-fit:cover;" alt="Avatar">':'✨')+'</div><div><h3 style="font-weight:600;font-size:14px;margin-bottom:4px;color:'+c.textColor+';">'+c.name+'</h3><div style="display:flex;align-items:center;gap:4px;font-size:12px;opacity:0.7;"><div style="width:8px;height:8px;background:#10b981;border-radius:50%;animation:pulse 2s infinite;"></div><span style="color:'+c.textColor+';">Online</span></div></div></div><div style="display:flex;gap:4px;position:relative;z-index:10;"><button onclick="this.closest(\'div[style*=\\\'position:relative\\\']\').querySelector(\'button[style*=\\\'width:56px\\\']\').style.display=\\\'flex\\\';this.closest(\'div[style*=\\\'width:320px\\\']\').style.display=\\\'none\\\';" style="width:24px;height:24px;border:none;background:transparent;color:inherit;border-radius:4px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.3s ease;" title="Minimize">−</button><button onclick="this.closest(\'div[style*=\\\'position:relative\\\']\').querySelector(\'button[style*=\\\'width:56px\\\']\').style.display=\\\'flex\\\';this.closest(\'div[style*=\\\'width:320px\\\']\').style.display=\\\'none\\\';" style="width:24px;height:24px;border:none;background:transparent;color:inherit;border-radius:4px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.3s ease;" title="Close">×</button></div></div><div style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;max-width:80%;justify-content:flex-start;"><div style="padding:12px;border-radius:'+(c.borderRadius*0.8)+'px;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1);font-size:14px;line-height:1.4;background:rgba(255,255,255,0.2);backdrop-filter:blur(12px);color:'+c.textColor+';">'+c.welcomeMessage+'</div></div></div><div style="padding:16px;border-top:1px solid rgba(255,255,255,0.1);"><div style="display:flex;gap:8px;"><input type="text" placeholder="'+c.placeholder+'" style="flex:1;padding:12px;border:1px solid rgba(255,255,255,0.2);border-radius:'+(c.borderRadius*0.6)+'px;background:rgba(255,255,255,0.1);backdrop-filter:blur(12px);color:'+c.textColor+';font-size:14px;transition:all 0.3s ease;outline:none;" onkeypress="if(event.key===\'Enter\'){sendMsg(this)}"><button onclick="sendMsg(this)" style="padding:12px;border:none;border-radius:'+(c.borderRadius*0.6)+'px;background:'+c.primaryColor+';color:white;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.3s ease;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></div></div></div><button onclick="this.style.display=\'none\';this.previousElementSibling.style.display=\'flex\';" style="width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);transition:all 0.3s ease;background-color:'+c.primaryColor+';"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:24px;height:24px;color:white;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2z"/></svg></button></div>';const s=document.createElement('style');s.textContent='@keyframes movePattern{0%{background-position:0% 0%}100%{background-position:100% 100%}}@keyframes pulse{0%,100%{opacity:0.7}50%{opacity:1}}';document.head.appendChild(s);window.sendMsg=function(b){const i=b.previousElementSibling,m=i.value.trim();if(!m)return;const mc=b.closest('div[style*="width:320px"]').querySelector('div[style*="flex:1"]');const ud=document.createElement('div');ud.style.cssText='display:flex;max-width:80%;justify-content:flex-end;';ud.innerHTML='<div style="padding:12px;border-radius:'+(c.borderRadius*0.8)+'px;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1);font-size:14px;line-height:1.4;background:'+c.primaryColor+';color:white;">'+m+'</div>';mc.appendChild(ud);i.value='';setTimeout(()=>{const bd=document.createElement('div');bd.style.cssText='display:flex;max-width:80%;justify-content:flex-start;';bd.innerHTML='<div style="padding:12px;border-radius:'+(c.borderRadius*0.8)+'px;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1);font-size:14px;line-height:1.4;background:rgba(255,255,255,0.2);backdrop-filter:blur(12px);color:'+c.textColor+';">Thanks for your message! I\'m a demo chatbot.</div>';mc.appendChild(bd);mc.scrollTop=mc.scrollHeight;},1000);mc.scrollTop=mc.scrollHeight;};})();</script>`;
   };
 
   const generateIframeEmbed = () => {
     if (!chatbotConfig) return "";
 
-    // Pass configuration to the embed preview via URL parameters
-    // Map to match the embed script interface (CORRECT mapping)
-    const configParam = encodeURIComponent(
-      JSON.stringify({
-        name: chatbotConfig.name,
-        systemPrompt: chatbotConfig.systemPrompt,
-        avatar: chatbotConfig.avatar || "",
-        // Map colors to match embed script interface (CORRECT mapping)
-        primaryColor: chatbotConfig.userMsgColor, // userMsgColor → primaryColor (headers, buttons)
-        backgroundColor: chatbotConfig.chatBgColor, // chatBgColor → backgroundColor (chat background)
-        accentColor: chatbotConfig.chatBorderColor, // chatBorderColor → accentColor (borders, secondary)
-        textColor: chatbotConfig.botMsgColor, // botMsgColor → textColor (text content)
-        // Keep other properties
-        welcomeMessage: chatbotConfig.welcomeMessage,
-        placeholder: chatbotConfig.placeholder,
-        borderRadius: chatbotConfig.borderRadius || 12,
-        fontSize: chatbotConfig.fontSize || 14,
-        fontFamily: chatbotConfig.fontFamily || "Inter",
-        theme: chatbotConfig.theme || "modern",
-        // Add missing properties that ChatbotPreview expects
-        position: "bottom-right",
-        showTypingIndicator: true,
-        enableSounds: false,
-        animationSpeed: "normal",
-      })
-    );
+    // Generate a compact iframe embed
+    const config = {
+      name: chatbotConfig.name,
+      avatar: chatbotConfig.avatar || "",
+      primaryColor: chatbotConfig.userMsgColor,
+      backgroundColor: chatbotConfig.chatBgColor,
+      textColor: chatbotConfig.botMsgColor,
+      welcomeMessage: chatbotConfig.welcomeMessage,
+      placeholder: chatbotConfig.placeholder,
+      borderRadius: chatbotConfig.borderRadius || 12,
+      fontSize: chatbotConfig.fontSize || 14,
+      fontFamily: chatbotConfig.fontFamily || "Inter",
+    };
 
-    return `<iframe 
-      src="https://lux-llm-prod.vercel.app/api/embed-preview/${
-        embedCode || "default"
-      }?config=${configParam}"
-      width="400" 
-      height="600" 
-      frameborder="0" 
-      style="border: none; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);"
-      title="${chatbotConfig.name} Chatbot"
-    ></iframe>`;
+    // Create a compact data URL
+    const htmlContent = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${chatbotConfig.name} Chatbot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: transparent; }
+    .chatbot-widget { position: relative; }
+    .chatbot-card { width: 320px; height: 384px; display: flex; flex-direction: column; backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: ${
+      config.borderRadius
+    }px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); transition: all 0.3s ease; overflow: hidden; background-color: ${
+      config.backgroundColor
+    }E6; color: ${config.textColor}; font-size: ${
+      config.fontSize
+    }px; font-family: ${config.fontFamily}; }
+    .chatbot-header { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); position: relative; overflow: hidden; background-color: ${
+      config.primaryColor
+    }20; color: ${config.textColor}; }
+    .header-background { position: absolute; inset: 0; opacity: 0.2; background-image: linear-gradient(45deg, currentColor 25%, transparent 25%, transparent 75%, currentColor 75%, currentColor); background-size: 20px 20px; animation: movePattern 20s linear infinite; }
+    .header-content { display: flex; align-items: center; gap: 12px; position: relative; z-index: 10; }
+    .chatbot-avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 14px; border: 2px solid rgba(255, 255, 255, 0.3); background-color: ${
+      config.primaryColor
+    }; transition: all 0.3s ease; }
+    .chatbot-info h3 { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+    .online-status { display: flex; align-items: center; gap: 4px; font-size: 12px; opacity: 0.7; }
+    .status-dot { width: 8px; height: 8px; background: #10b981; border-radius: 50%; animation: pulse 2s infinite; }
+    .header-actions { display: flex; gap: 4px; position: relative; z-index: 10; }
+    .action-btn { width: 24px; height: 24px; border: none; background: transparent; color: inherit; border-radius: 4px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s ease; }
+    .messages-container { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .message { display: flex; max-width: 80%; }
+    .message.bot { justify-content: flex-start; }
+    .message.user { justify-content: flex-end; }
+    .message-content { padding: 12px; border-radius: ${
+      config.borderRadius * 0.8
+    }px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); font-size: 14px; line-height: 1.4; transition: all 0.3s ease; }
+    .message.bot .message-content { background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(12px); }
+    .message.user .message-content { color: white; }
+    .input-container { padding: 16px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+    .input-wrapper { display: flex; gap: 8px; }
+    .message-input { flex: 1; padding: 12px; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: ${
+      config.borderRadius * 0.6
+    }px; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(12px); color: ${
+      config.textColor
+    }; font-size: 14px; transition: all 0.3s ease; outline: none; }
+    .send-btn { padding: 12px; border: none; border-radius: ${
+      config.borderRadius * 0.6
+    }px; background: ${
+      config.primaryColor
+    }; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+    .chat-button { width: 56px; height: 56px; border-radius: 50%; border: none; cursor: pointer; display: none; align-items: center; justify-content: center; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); transition: all 0.3s ease; animation: float 3s ease-in-out infinite; background-color: ${
+      config.primaryColor
+    }; }
+    .hidden { display: none !important; }
+    @keyframes movePattern { 0% { background-position: 0% 0%; } 100% { background-position: 100% 100%; } }
+    @keyframes pulse { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+    @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+    .chatbot-card:hover { transform: translateY(-2px); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4); }
+    .action-btn:hover { background: rgba(255, 255, 255, 0.1); transform: scale(1.1); }
+    .action-btn:active { transform: scale(0.9); }
+    .message-content:hover { transform: scale(1.02); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15); }
+    .send-btn:hover { transform: scale(1.05); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2); }
+    .send-btn:active { transform: scale(0.95); }
+    .chat-button:hover { transform: scale(1.1); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4); }
+    .chat-button:active { transform: scale(0.9); }
+  </style>
+</head>
+<body>
+  <div class="chatbot-widget">
+    <div class="chatbot-card">
+      <!-- Header -->
+      <div class="chatbot-header">
+        <div class="header-background"></div>
+        <div class="header-content">
+          <div class="chatbot-avatar">${
+            config.avatar
+              ? `<img src="${config.avatar}" style="width:100%;height:100%;object-fit:cover;" alt="Avatar">`
+              : "✨"
+          }</div>
+          <div class="chatbot-info">
+            <h3>${config.name}</h3>
+            <div class="online-status">
+              <div class="status-dot"></div>
+              <span>Online</span>
+            </div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="action-btn" onclick="minimizeChatbot()" title="Minimize">−</button>
+          <button class="action-btn" onclick="closeChatbot()" title="Close">×</button>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div class="messages-container">
+        <div class="message bot">
+          <div class="message-content">${config.welcomeMessage}</div>
+        </div>
+      </div>
+
+      <!-- Input -->
+      <div class="input-container">
+        <div class="input-wrapper">
+          <input type="text" class="message-input" placeholder="${
+            config.placeholder
+          }" onkeypress="if(event.key==='Enter'){sendMessage()}">
+          <button class="send-btn" onclick="sendMessage()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;">
+              <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Button -->
+    <button class="chat-button" onclick="showChatbot()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 24px; height: 24px; color: white;">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2z"/>
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    function minimizeChatbot() {
+      document.querySelector('.chatbot-card').classList.add('hidden');
+      document.querySelector('.chat-button').style.display = 'flex';
+    }
+    
+    function closeChatbot() {
+      document.querySelector('.chatbot-card').classList.add('hidden');
+      document.querySelector('.chat-button').style.display = 'flex';
+    }
+    
+    function showChatbot() {
+      document.querySelector('.chatbot-card').classList.remove('hidden');
+      document.querySelector('.chat-button').style.display = 'none';
+    }
+    
+    function sendMessage() {
+      const input = document.querySelector('.message-input');
+      const message = input.value.trim();
+      if (!message) return;
+      
+      const messagesContainer = document.querySelector('.messages-container');
+      
+      // Add user message
+      const userDiv = document.createElement('div');
+      userDiv.className = 'message user';
+      userDiv.innerHTML = '<div class="message-content" style="background: ${
+        config.primaryColor
+      }; color: white;">' + message + '</div>';
+      messagesContainer.appendChild(userDiv);
+      
+      input.value = '';
+      
+      // Simulate bot response
+      setTimeout(() => {
+        const botDiv = document.createElement('div');
+        botDiv.className = 'message bot';
+        botDiv.innerHTML = '<div class="message-content">Thanks for your message! I\'m a demo chatbot.</div>';
+        messagesContainer.appendChild(botDiv);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      }, 1000);
+      
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+  </script>
+</body>
+</html>`;
+
+    const dataUrl = `data:text/html;charset=utf-8,${encodeURIComponent(
+      htmlContent
+    )}`;
+
+    return `<iframe src="${dataUrl}" width="400" height="600" frameborder="0" style="border:none;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.1)" title="${config.name} Chatbot"></iframe>`;
   };
 
   const copyToClipboard = async (text: string, type: string) => {
@@ -1097,8 +1235,17 @@ export default function ExportPage() {
                               "exportChatbotConfig",
                               JSON.stringify(chatbotConfig)
                             );
+                            // Also pass config via URL for immediate loading
+                            const configParam = encodeURIComponent(
+                              JSON.stringify(chatbotConfig)
+                            );
+                            window.open(
+                              `/demo-website.html?config=${configParam}`,
+                              "_blank"
+                            );
+                          } else {
+                            window.open("/demo-website.html", "_blank");
                           }
-                          window.open("/demo-website.html", "_blank");
                         }}
                         className="w-full"
                         variant="default"

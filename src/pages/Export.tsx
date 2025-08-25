@@ -280,7 +280,7 @@ export default function ExportPage() {
   const generateScriptEmbed = () => {
     if (!chatbotConfig) return "";
 
-    // Generate a compact, single-line script embed
+    // Generate a clean, working script embed
     const config = {
       name: chatbotConfig.name,
       avatar: chatbotConfig.avatar || "",
@@ -288,15 +288,299 @@ export default function ExportPage() {
       backgroundColor: chatbotConfig.chatBgColor,
       textColor: chatbotConfig.botMsgColor,
       welcomeMessage: chatbotConfig.welcomeMessage,
+      systemPrompt: chatbotConfig.systemPrompt || "",
       placeholder: chatbotConfig.placeholder,
       borderRadius: chatbotConfig.borderRadius || 12,
       fontSize: chatbotConfig.fontSize || 14,
       fontFamily: chatbotConfig.fontFamily || "Inter",
+      // API Configuration - users bring their own key
+      apiKey: "", // Empty - users input their own
+      apiProvider: "openai", // Default provider
+      model: "gpt-3.5-turbo", // Default model
     };
 
-    return `<script>(function(){const c=${JSON.stringify(
-      config
-    )};const d=document.createElement('div');d.style.cssText='position:fixed;bottom:16px;right:16px;z-index:9999;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;';document.body.appendChild(d);d.innerHTML='<div style="position:relative;"><div style="width:320px;height:384px;display:flex;flex-direction:column;backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.2);border-radius:'+c.borderRadius+'px;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);transition:all 0.3s ease;overflow:hidden;background-color:'+c.backgroundColor+'E6;color:'+c.textColor+';font-size:'+c.fontSize+'px;font-family:'+c.fontFamily+';"><div style="display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid rgba(255,255,255,0.1);position:relative;overflow:hidden;background-color:'+c.primaryColor+'20;color:'+c.textColor+';"><div style="position:absolute;inset:0;opacity:0.2;background-image:linear-gradient(45deg,currentColor 25%,transparent 25%,transparent 75%,currentColor 75%,currentColor);background-size:20px 20px;animation:movePattern 20s linear infinite;"></div><div style="display:flex;align-items:center;gap:12px;position:relative;z-index:10;"><div style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:14px;border:2px solid rgba(255,255,255,0.3);background-color:'+c.primaryColor+';transition:all 0.3s ease;overflow:hidden;">'+(c.avatar?'<img src="'+c.avatar+'" style="width:100%;height:100%;object-fit:cover;" alt="Avatar">':'✨')+'</div><div><h3 style="font-weight:600;font-size:14px;margin-bottom:4px;color:'+c.textColor+';">'+c.name+'</h3><div style="display:flex;align-items:center;gap:4px;font-size:12px;opacity:0.7;"><div style="width:8px;height:8px;background:#10b981;border-radius:50%;animation:pulse 2s infinite;"></div><span style="color:'+c.textColor+';">Online</span></div></div></div><div style="display:flex;gap:4px;position:relative;z-index:10;"><button onclick="this.closest(\'div[style*=\\\'position:relative\\\']\').querySelector(\'button[style*=\\\'width:56px\\\']\').style.display=\\\'flex\\\';this.closest(\'div[style*=\\\'width:320px\\\']\').style.display=\\\'none\\\';" style="width:24px;height:24px;border:none;background:transparent;color:inherit;border-radius:4px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.3s ease;" title="Minimize">−</button><button onclick="this.closest(\'div[style*=\\\'position:relative\\\']\').querySelector(\'button[style*=\\\'width:56px\\\']\').style.display=\\\'flex\\\';this.closest(\'div[style*=\\\'width:320px\\\']\').style.display=\\\'none\\\';" style="width:24px;height:24px;border:none;background:transparent;color:inherit;border-radius:4px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.3s ease;" title="Close">×</button></div></div><div style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;max-width:80%;justify-content:flex-start;"><div style="padding:12px;border-radius:'+(c.borderRadius*0.8)+'px;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1);font-size:14px;line-height:1.4;background:rgba(255,255,255,0.2);backdrop-filter:blur(12px);color:'+c.textColor+';">'+c.welcomeMessage+'</div></div></div><div style="padding:16px;border-top:1px solid rgba(255,255,255,0.1);"><div style="display:flex;gap:8px;"><input type="text" placeholder="'+c.placeholder+'" style="flex:1;padding:12px;border:1px solid rgba(255,255,255,0.2);border-radius:'+(c.borderRadius*0.6)+'px;background:rgba(255,255,255,0.1);backdrop-filter:blur(12px);color:'+c.textColor+';font-size:14px;transition:all 0.3s ease;outline:none;box-sizing:border-box;" onkeypress="if(event.key===\'Enter\'){sendMsg(this)}"><button onclick="sendMsg(this)" style="padding:12px;border:none;border-radius:'+(c.borderRadius*0.6)+'px;background:'+c.primaryColor+';color:white;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.3s ease;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1);min-width:44px;height:44px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></div></div></div><button onclick="this.style.display=\'none\';this.previousElementSibling.style.display=\'flex\';" style="width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);transition:all 0.3s ease;background-color:'+c.primaryColor+';"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:24px;height:24px;color:white;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2z"/></svg></button></div>';const s=document.createElement('style');s.textContent='@keyframes movePattern{0%{background-position:0% 0%}100%{background-position:100% 100%}}@keyframes pulse{0%,100%{opacity:0.7}50%{opacity:1}}';document.head.appendChild(s);window.sendMsg=function(b){const i=b.previousElementSibling,m=i.value.trim();if(!m)return;const mc=b.closest('div[style*="width:320px"]').querySelector('div[style*="flex:1"]');const ud=document.createElement('div');ud.style.cssText='display:flex;max-width:80%;justify-content:flex-end;';ud.innerHTML='<div style="padding:12px;border-radius:'+(c.borderRadius*0.8)+'px;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1);font-size:14px;line-height:1.4;background:'+c.primaryColor+';color:white;">'+m+'</div>';mc.appendChild(ud);i.value='';setTimeout(()=>{const bd=document.createElement('div');bd.style.cssText='display:flex;max-width:80%;justify-content:flex-start;';bd.innerHTML='<div style="padding:12px;border-radius:'+(c.borderRadius*0.8)+'px;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1);font-size:14px;line-height:1.4;background:rgba(255,255,255,0.2);backdrop-filter:blur(12px);color:'+c.textColor+';">Thanks for your message! I\'m a demo chatbot.</div>';mc.appendChild(bd);mc.scrollTop=mc.scrollHeight;},1000);mc.scrollTop=mc.scrollHeight;};})();</script>`;
+    return `<script>
+(function(){
+  const c = ${JSON.stringify(config)};
+  
+  // Create main container
+  const container = document.createElement('div');
+  container.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:9999;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;';
+  document.body.appendChild(container);
+  
+  // Create chatbot HTML
+  container.innerHTML = \`
+    <div style="position:relative;">
+      <!-- Main Chatbot Card -->
+      <div id="chatbot-card" style="width:320px;height:384px;display:flex;flex-direction:column;backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.2);border-radius:\${c.borderRadius}px;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);transition:all 0.3s ease;overflow:hidden;background-color:\${c.backgroundColor}E6;color:\${c.textColor};font-size:\${c.fontSize}px;font-family:\${c.fontFamily};">
+        
+        <!-- Header -->
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid rgba(255,255,255,0.1);position:relative;overflow:hidden;background-color:\${c.primaryColor}20;color:\${c.textColor};">
+          <!-- Animated Background -->
+          <div style="position:absolute;inset:0;opacity:0.2;background-image:linear-gradient(45deg,currentColor 25%,transparent 25%,transparent 75%,currentColor 75%,currentColor);background-size:20px 20px;animation:movePattern 20s linear infinite;"></div>
+          
+          <!-- Avatar and Info -->
+          <div style="display:flex;align-items:center;gap:12px;position:relative;z-index:10;">
+            <div style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:14px;border:2px solid rgba(255,255,255,0.3);background-color:\${c.primaryColor};transition:all 0.3s ease;overflow:hidden;">
+              \${c.avatar ? \`<img src="\${c.avatar}" style="width:100%;height:100%;object-fit:cover;" alt="Avatar">\` : '✨'}
+            </div>
+            <div>
+              <h3 style="font-weight:600;font-size:14px;margin-bottom:4px;color:\${c.textColor};">\${c.name}</h3>
+              <div style="display:flex;align-items:center;gap:4px;font-size:12px;opacity:0.7;">
+                <div style="width:8px;height:8px;background:#10b981;border-radius:50%;animation:pulse 2s infinite;"></div>
+                <span style="color:\${c.textColor};">Online</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Action Buttons -->
+          <div style="display:flex;gap:4px;position:relative;z-index:10;">
+            <button onclick="minimizeChat()" style="width:24px;height:24px;border:none;background:transparent;color:inherit;border-radius:4px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.3s ease;" title="Minimize">−</button>
+            <button onclick="closeChat()" style="width:24px;height:24px;border:none;background:transparent;color:inherit;border-radius:4px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.3s ease;" title="Close">×</button>
+          </div>
+        </div>
+        
+        <!-- Messages Container -->
+        <div id="messages-container" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;max-width:80%;justify-content:flex-start;">
+            <div style="padding:12px;border-radius:\${c.borderRadius*0.8}px;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1);font-size:14px;line-height:1.4;background:rgba(255,255,255,0.2);backdrop-filter:blur(12px);color:\${c.textColor};">\${c.welcomeMessage}</div>
+          </div>
+        </div>
+        
+        <!-- Input Section -->
+        <div style="padding:16px;border-top:1px solid rgba(255,255,255,0.1);">
+          <div style="display:flex;gap:8px;">
+            <input type="text" id="chat-input" placeholder="\${c.placeholder}" style="flex:1;padding:12px;border:1px solid rgba(255,255,255,0.2);border-radius:\${c.borderRadius*0.6}px;background:rgba(255,255,255,0.1);backdrop-filter:blur(12px);color:\${c.textColor};font-size:14px;transition:all 0.3s ease;outline:none;box-sizing:border-box;" onkeypress="if(event.key==='Enter'){sendMessage()}">
+            <button onclick="sendMessage()" style="padding:12px;border:none;border-radius:\${c.borderRadius*0.6}px;background:\${c.primaryColor};color:white;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.3s ease;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1);min-width:44px;height:44px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;">
+                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        
+        <!-- API Configuration Section -->
+        <div id="api-config-section" style="padding:16px;border-top:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);">
+          <h4 style="margin:0 0 12px 0;font-size:14px;color:\${c.textColor};opacity:0.8;">API Configuration</h4>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <input type="password" id="api-key-input" placeholder="Enter your OpenAI API key" style="padding:8px;border:1px solid rgba(255,255,255,0.2);border-radius:6px;background:rgba(255,255,255,0.1);color:\${c.textColor};font-size:12px;outline:none;">
+            <select id="api-provider-select" style="padding:8px;border:1px solid rgba(255,255,255,0.2);border-radius:6px;background:rgba(255,255,255,0.1);color:\${c.textColor};font-size:12px;outline:none;">
+              <option value="openai">OpenAI</option>
+              <option value="anthropic">Anthropic</option>
+            </select>
+            <input type="text" id="model-input" placeholder="gpt-3.5-turbo" value="gpt-3.5-turbo" style="padding:8px;border:1px solid rgba(255,255,255,0.2);border-radius:6px;background:rgba(255,255,255,0.1);color:\${c.textColor};font-size:12px;outline:none;">
+            <button onclick="saveAPIConfig()" style="padding:8px 16px;border:none;border-radius:6px;background:\${c.primaryColor};color:white;cursor:pointer;font-size:12px;font-weight:500;">Save API Config</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Minimized Chat Button -->
+      <button id="chat-button" onclick="showChat()" style="width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);transition:all 0.3s ease;background-color:\${c.primaryColor};">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:24px;height:24px;color:white;">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2z"/>
+        </svg>
+      </button>
+    </div>
+  \`;
+  
+  // Add CSS animations
+  const style = document.createElement('style');
+  style.textContent = \`
+    @keyframes movePattern {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 100% 100%; }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+  \`;
+  document.head.appendChild(style);
+  
+  // Chat functions
+  window.minimizeChat = function() {
+    document.getElementById('chatbot-card').style.display = 'none';
+    document.getElementById('chat-button').style.display = 'flex';
+  };
+  
+  window.closeChat = function() {
+    document.getElementById('chatbot-card').style.display = 'none';
+    document.getElementById('chat-button').style.display = 'flex';
+  };
+  
+  window.showChat = function() {
+    document.getElementById('chatbot-card').style.display = 'flex';
+    document.getElementById('chat-button').style.display = 'none';
+  };
+  
+  window.sendMessage = function() {
+    const input = document.getElementById('chat-input');
+    const message = input.value.trim();
+    if (!message) return;
+    
+    const messagesContainer = document.getElementById('messages-container');
+    
+    // Add user message
+    const userDiv = document.createElement('div');
+    userDiv.style.cssText = 'display:flex;max-width:80%;justify-content:flex-end;margin-left:auto;';
+    userDiv.innerHTML = \`<div style="padding:12px;border-radius:\${c.borderRadius*0.8}px;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1);font-size:14px;line-height:1.4;background:\${c.primaryColor};color:white;">\${message}</div>\`;
+    messagesContainer.appendChild(userDiv);
+    
+    input.value = '';
+    
+    // Check if we have API key for real AI responses
+    if (c.apiKey && c.apiKey.trim() !== "") {
+      // Show typing indicator
+      showTypingIndicator();
+      
+      // Call real AI API
+      callRealAIAPI(message).then(response => {
+        hideTypingIndicator();
+        addBotMessage(response);
+      }).catch(error => {
+        hideTypingIndicator();
+        addBotMessage("Sorry, I'm having trouble connecting. Please check your API configuration.");
+      });
+    } else {
+      // Use fallback response
+      setTimeout(() => {
+        addBotMessage("Please configure your API key to enable real AI responses.");
+      }, 1000);
+    }
+    
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+  };
+
+  function addBotMessage(text) {
+    const messagesContainer = document.getElementById('messages-container');
+    const botDiv = document.createElement('div');
+    botDiv.style.cssText = 'display:flex;max-width:80%;justify-content:flex-start;';
+    botDiv.innerHTML = \`<div style="padding:12px;border-radius:\${c.borderRadius*0.8}px;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1);font-size:14px;line-height:1.4;background:rgba(255,255,255,0.2);backdrop-filter:blur(12px);color:\${c.textColor};">\${text}</div>\`;
+    messagesContainer.appendChild(botDiv);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+  }
+
+  function showTypingIndicator() {
+    const typingDiv = document.createElement('div');
+    typingDiv.id = 'typing-indicator';
+    typingDiv.style.cssText = 'display:flex;max-width:80%;justify-content:flex-start;';
+    typingDiv.innerHTML = \`<div style="padding:12px;border-radius:\${c.borderRadius*0.8}px;background:rgba(255,255,255,0.2);backdrop-filter:blur(12px);color:\${c.textColor};">Typing...</div>\`;
+    document.getElementById('messages-container').appendChild(typingDiv);
+  }
+
+  function hideTypingIndicator() {
+    const typingIndicator = document.getElementById('typing-indicator');
+    if (typingIndicator) {
+      typingIndicator.remove();
+    }
+  }
+
+  async function callRealAIAPI(userMessage) {
+    const systemPrompt = c.systemPrompt || "You are a helpful AI assistant.";
+    const apiKey = c.apiKey;
+    const provider = c.apiProvider || "openai";
+    const model = c.model || "gpt-3.5-turbo";
+
+    if (provider === "openai") {
+      const response = await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": \`Bearer \${apiKey}\`
+        },
+        body: JSON.stringify({
+          model: model,
+          messages: [
+            { role: "system", content: systemPrompt },
+            { role: "user", content: userMessage }
+          ],
+          max_tokens: 500,
+          temperature: 0.7
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error(\`OpenAI API error: \${response.status}\`);
+      }
+
+      const data = await response.json();
+      return data.choices[0].message.content;
+    } else if (provider === "anthropic") {
+      const response = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-api-key": apiKey,
+          "anthropic-version": "2023-06-01"
+        },
+        body: JSON.stringify({
+          model: model,
+          max_tokens: 500,
+          messages: [
+            { role: "user", content: \`\${systemPrompt}\\n\\nUser: \${userMessage}\` }
+          ]
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error(\`Anthropic API error: \${response.status}\`);
+      }
+
+      const data = await response.json();
+      return data.content[0].text;
+    } else {
+      throw new Error(\`Unsupported API provider: \${provider}\`);
+    }
+  }
+
+  // API Configuration Functions
+  window.saveAPIConfig = function() {
+    const apiKey = document.getElementById('api-key-input').value.trim();
+    const provider = document.getElementById('api-provider-select').value;
+    const model = document.getElementById('model-input').value.trim();
+
+    if (!apiKey) {
+      alert('Please enter your API key');
+      return;
+    }
+
+    // Save to localStorage
+    localStorage.setItem('script_api_key', apiKey);
+    localStorage.setItem('script_api_provider', provider);
+    localStorage.setItem('script_api_model', model);
+
+    // Update config
+    c.apiKey = apiKey;
+    c.apiProvider = provider;
+    c.model = model;
+
+    alert('API configuration saved! Your chatbot will now use real AI responses.');
+  };
+
+  // Load saved API config
+  window.loadAPIConfig = function() {
+    const savedApiKey = localStorage.getItem('script_api_key');
+    const savedProvider = localStorage.getItem('script_api_provider');
+    const savedModel = localStorage.getItem('script_api_model');
+
+    if (savedApiKey) {
+      document.getElementById('api-key-input').value = savedApiKey;
+      c.apiKey = savedApiKey;
+    }
+    if (savedProvider) {
+      document.getElementById('api-provider-select').value = savedProvider;
+      c.apiProvider = savedProvider;
+    }
+    if (savedModel) {
+      document.getElementById('model-input').value = savedModel;
+      c.model = savedModel;
+    }
+  };
+
+  // Load API config on startup
+  loadAPIConfig();
+})();
+</script>`;
   };
 
   const generateIframeEmbed = () => {
@@ -385,6 +669,48 @@ export default function ExportPage() {
     .send-btn:active { transform: scale(0.95); }
     .chat-button:hover { transform: scale(1.1); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4); }
     .chat-button:active { transform: scale(0.9); }
+    
+    /* API Configuration Section */
+    .api-config-section {
+      padding: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    
+    .api-config-section h4 {
+      margin: 0 0 12px 0;
+      font-size: 14px;
+      color: inherit;
+      opacity: 0.8;
+    }
+    
+    .api-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    .api-inputs input,
+    .api-inputs select {
+      padding: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      color: inherit;
+      font-size: 12px;
+      outline: none;
+    }
+    
+    .save-api-btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      background: var(--primary-color);
+      color: white;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+    }
   </style>
 </head>
 <body>
@@ -408,8 +734,8 @@ export default function ExportPage() {
           </div>
         </div>
         <div class="header-actions">
-          <button class="action-btn" onclick="minimizeChatbot()" title="Minimize">−</button>
-          <button class="action-btn" onclick="closeChatbot()" title="Close">×</button>
+          <button class="action-btn" onclick="minimizeChat()" title="Minimize">−</button>
+          <button class="action-btn" onclick="closeChat()" title="Close">×</button>
         </div>
       </div>
 
@@ -435,8 +761,22 @@ export default function ExportPage() {
       </div>
     </div>
 
+    <!-- API Configuration Section -->
+    <div class="api-config-section">
+      <h4>API Configuration</h4>
+      <div class="api-inputs">
+        <input type="password" id="api-key-input" placeholder="Enter your OpenAI API key">
+        <select id="api-provider-select">
+          <option value="openai">OpenAI</option>
+          <option value="anthropic">Anthropic</option>
+        </select>
+        <input type="text" id="model-input" placeholder="gpt-3.5-turbo" value="gpt-3.5-turbo">
+        <button onclick="saveAPIConfig()" class="save-api-btn">Save API Config</button>
+      </div>
+    </div>
+
     <!-- Chat Button -->
-    <button class="chat-button" onclick="showChatbot()">
+    <button class="chat-button" onclick="showChat()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 24px; height: 24px; color: white;">
         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2z"/>
       </svg>
@@ -444,17 +784,17 @@ export default function ExportPage() {
   </div>
 
   <script>
-    function minimizeChatbot() {
+    function minimizeChat() {
       document.querySelector('.chatbot-card').classList.add('hidden');
       document.querySelector('.chat-button').style.display = 'flex';
     }
     
-    function closeChatbot() {
+    function closeChat() {
       document.querySelector('.chatbot-card').classList.add('hidden');
       document.querySelector('.chat-button').style.display = 'flex';
     }
     
-    function showChatbot() {
+    function showChat() {
       document.querySelector('.chatbot-card').classList.remove('hidden');
       document.querySelector('.chat-button').style.display = 'none';
     }
@@ -487,6 +827,45 @@ export default function ExportPage() {
       
       messagesContainer.scrollTop = messagesContainer.scrollHeight;
     }
+    
+    // API Configuration Functions
+    function saveAPIConfig() {
+      const apiKey = document.getElementById('api-key-input').value.trim();
+      const provider = document.getElementById('api-provider-select').value;
+      const model = document.getElementById('model-input').value.trim();
+
+      if (!apiKey) {
+        alert('Please enter your API key');
+        return;
+      }
+
+      // Save to localStorage
+      localStorage.setItem('iframe_api_key', apiKey);
+      localStorage.setItem('iframe_api_provider', provider);
+      localStorage.setItem('iframe_api_model', model);
+
+      alert('API configuration saved! Your chatbot will now use real AI responses.');
+    }
+    
+    // Load saved API config
+    function loadAPIConfig() {
+      const savedApiKey = localStorage.getItem('iframe_api_key');
+      const savedProvider = localStorage.getItem('iframe_api_provider');
+      const savedModel = localStorage.getItem('iframe_api_model');
+
+      if (savedApiKey) {
+        document.getElementById('api-key-input').value = savedApiKey;
+      }
+      if (savedProvider) {
+        document.getElementById('api-provider-select').value = savedProvider;
+      }
+      if (savedModel) {
+        document.getElementById('model-input').value = savedModel;
+      }
+    }
+    
+    // Load API config on startup
+    loadAPIConfig();
   </script>
 </body>
 </html>`;

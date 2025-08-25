@@ -183,6 +183,56 @@ export default function ChatbotEditor() {
     });
   }, [watch]);
 
+  // Save UI settings to localStorage when they change
+  useEffect(() => {
+    const saveUISettings = () => {
+      const uiSettingsToSave = {
+        name: watch("name"),
+        avatar_url: watch("avatar_url"),
+        chat_bg: watch("chat_bg"),
+        border_color: watch("border_color"),
+        user_msg_color: watch("user_msg_color"),
+        bot_msg_color: watch("bot_msg_color"),
+        system_prompt: watch("system_prompt"),
+        welcome_message: welcomeMessageState,
+        placeholder: placeholderState,
+        borderRadius: borderRadius,
+        fontSize: fontSize,
+        fontFamily: fontFamily,
+        position: position,
+        showTypingIndicator: showTypingIndicatorState,
+        enableSounds: enableSoundsState,
+        animationSpeed: animationSpeedState,
+      };
+
+      localStorage.setItem(
+        "chatbotUISettings",
+        JSON.stringify(uiSettingsToSave)
+      );
+      console.log("Auto-saved UI settings to localStorage:", uiSettingsToSave);
+    };
+
+    // Save settings when any of these values change
+    saveUISettings();
+  }, [
+    watch("name"),
+    watch("avatar_url"),
+    watch("chat_bg"),
+    watch("border_color"),
+    watch("user_msg_color"),
+    watch("bot_msg_color"),
+    watch("system_prompt"),
+    welcomeMessageState,
+    placeholderState,
+    borderRadius,
+    fontSize,
+    fontFamily,
+    position,
+    showTypingIndicatorState,
+    enableSoundsState,
+    animationSpeedState,
+  ]);
+
   // Create a config object for the SettingsPanel that updates when form values change
   const settingsConfig = useMemo(() => {
     console.log("Creating settings config with botMsgColor:", botMsgColor);
@@ -320,6 +370,59 @@ export default function ChatbotEditor() {
 
         // No saved agent, load saved chatbot settings if any
         try {
+          // First try to load from localStorage for UI settings
+          const savedUISettings = localStorage.getItem("chatbotUISettings");
+          if (savedUISettings) {
+            try {
+              const parsedUISettings = JSON.parse(savedUISettings);
+              console.log(
+                "Loading UI settings from localStorage:",
+                parsedUISettings
+              );
+
+              // Restore UI customization settings
+              setBorderRadius(parsedUISettings.borderRadius || 12);
+              setFontSize(parsedUISettings.fontSize || 14);
+              setFontFamily(parsedUISettings.fontFamily || "Inter");
+              setPosition(parsedUISettings.position || "bottom-right");
+              setShowTypingIndicatorState(
+                parsedUISettings.showTypingIndicator !== false
+              );
+              setEnableSoundsState(parsedUISettings.enableSounds || false);
+              setAnimationSpeedState(
+                parsedUISettings.animationSpeed || "normal"
+              );
+              setWelcomeMessageState(
+                parsedUISettings.welcome_message ||
+                  "Hello! How can I help you today?"
+              );
+              setPlaceholderState(
+                parsedUISettings.placeholder || "Type your message..."
+              );
+
+              // Restore form values
+              reset({
+                name: parsedUISettings.name || "My Chatbot",
+                avatar_url: parsedUISettings.avatar_url || "",
+                chat_bg: parsedUISettings.chat_bg || "#ffffff",
+                border_color: parsedUISettings.border_color || "#e5e7eb",
+                user_msg_color: parsedUISettings.user_msg_color || "#3b82f6",
+                bot_msg_color: parsedUISettings.bot_msg_color || "#000000",
+                system_prompt:
+                  parsedUISettings.system_prompt ||
+                  "You are a helpful assistant.",
+              });
+
+              console.log("Restored UI settings from localStorage");
+              setLoading(false);
+              return;
+            } catch (error) {
+              console.error("Error parsing saved UI settings:", error);
+              localStorage.removeItem("chatbotUISettings"); // Clear invalid data
+            }
+          }
+
+          // Fallback to database settings
           const { data: settings, error } = await getChatbotSettings();
           if (!error && settings) {
             // Use reset to set all values at once to prevent re-renders
@@ -362,6 +465,47 @@ export default function ChatbotEditor() {
           bot_msg_color: "#f3f4f6",
         };
 
+        // First try to load from localStorage for UI settings
+        const savedUISettings = localStorage.getItem("chatbotUISettings");
+        if (savedUISettings) {
+          try {
+            const parsedUISettings = JSON.parse(savedUISettings);
+            console.log(
+              "Loading UI settings from localStorage for agent:",
+              parsedUISettings
+            );
+
+            // Restore UI customization settings
+            setBorderRadius(parsedUISettings.borderRadius || 12);
+            setFontSize(parsedUISettings.fontSize || 14);
+            setFontFamily(parsedUISettings.fontFamily || "Inter");
+            setPosition(parsedUISettings.position || "bottom-right");
+            setShowTypingIndicatorState(
+              parsedUISettings.showTypingIndicator !== false
+            );
+            setEnableSoundsState(parsedUISettings.enableSounds || false);
+            setAnimationSpeedState(parsedUISettings.animationSpeed || "normal");
+            setWelcomeMessageState(
+              parsedUISettings.welcome_message ||
+                "Hello! How can I help you today?"
+            );
+            setPlaceholderState(
+              parsedUISettings.placeholder || "Type your message..."
+            );
+
+            // Use localStorage UI settings as fallback
+            uiSettings = {
+              chat_bg: parsedUISettings.chat_bg || "#ffffff",
+              border_color: parsedUISettings.border_color || "#e5e7eb",
+              user_msg_color: parsedUISettings.user_msg_color || "#3b82f6",
+              bot_msg_color: parsedUISettings.bot_msg_color || "#f3f4f6",
+            };
+          } catch (error) {
+            console.error("Error parsing saved UI settings for agent:", error);
+          }
+        }
+
+        // Fallback to database settings
         try {
           const { data: settings } = await getChatbotSettings();
           if (settings) {
@@ -571,6 +715,42 @@ export default function ChatbotEditor() {
 
         // Also update the local state for immediate UI update
         setAgent(templateDataToSave);
+
+        // Load UI settings from localStorage for consistency
+        const savedUISettings = localStorage.getItem("chatbotUISettings");
+        if (savedUISettings) {
+          try {
+            const parsedUISettings = JSON.parse(savedUISettings);
+            console.log(
+              "Loading UI settings from localStorage for template:",
+              parsedUISettings
+            );
+
+            // Restore UI customization settings
+            setBorderRadius(parsedUISettings.borderRadius || 12);
+            setFontSize(parsedUISettings.fontSize || 14);
+            setFontFamily(parsedUISettings.fontFamily || "Inter");
+            setPosition(parsedUISettings.position || "bottom-right");
+            setShowTypingIndicatorState(
+              parsedUISettings.showTypingIndicator !== false
+            );
+            setEnableSoundsState(parsedUISettings.enableSounds || false);
+            setAnimationSpeedState(parsedUISettings.animationSpeed || "normal");
+            setWelcomeMessageState(
+              parsedUISettings.welcome_message ||
+                "Hello! How can I help you today?"
+            );
+            setPlaceholderState(
+              parsedUISettings.placeholder || "Type your message..."
+            );
+          } catch (error) {
+            console.error(
+              "Error parsing saved UI settings for template:",
+              error
+            );
+          }
+        }
+
         setLoading(false);
 
         // Verify template data was used
@@ -681,6 +861,30 @@ export default function ChatbotEditor() {
     // Save to localStorage for export page
     localStorage.setItem("exportChatbotConfig", JSON.stringify(completeConfig));
     console.log("Saved export configuration:", completeConfig);
+
+    // Save UI settings to localStorage for persistence
+    const uiSettingsToSave = {
+      name: completeConfig.name,
+      avatar_url: completeConfig.avatar_url,
+      chat_bg: completeConfig.chat_bg,
+      border_color: completeConfig.border_color,
+      user_msg_color: completeConfig.user_msg_color,
+      bot_msg_color: completeConfig.bot_msg_color,
+      system_prompt: completeConfig.system_prompt,
+      welcome_message: welcomeMessageState,
+      placeholder: placeholderState,
+      // UI customization settings
+      borderRadius: borderRadius,
+      fontSize: fontSize,
+      fontFamily: fontFamily,
+      position: position,
+      showTypingIndicator: showTypingIndicatorState,
+      enableSounds: enableSoundsState,
+      animationSpeed: animationSpeedState,
+    };
+
+    localStorage.setItem("chatbotUISettings", JSON.stringify(uiSettingsToSave));
+    console.log("Saved UI settings to localStorage:", uiSettingsToSave);
 
     // Also save to database in real-time for persistence
     if (userId && !loading) {
@@ -1151,6 +1355,35 @@ document.addEventListener('DOMContentLoaded', function() {
                           shouldDirty: true,
                         });
                       }
+
+                      // Save UI settings to localStorage for persistence
+                      const uiSettingsToSave = {
+                        name: cfg.name,
+                        avatar_url: cfg.avatar,
+                        chat_bg: cfg.backgroundColor,
+                        border_color: cfg.accentColor,
+                        user_msg_color: cfg.primaryColor,
+                        bot_msg_color: cfg.textColor,
+                        system_prompt: watch("system_prompt"),
+                        welcome_message: cfg.welcomeMessage,
+                        placeholder: cfg.placeholder,
+                        borderRadius: cfg.borderRadius,
+                        fontSize: cfg.fontSize,
+                        fontFamily: cfg.fontFamily,
+                        position: cfg.position,
+                        showTypingIndicator: cfg.showTypingIndicator,
+                        enableSounds: cfg.enableSounds,
+                        animationSpeed: cfg.animationSpeed,
+                      };
+
+                      localStorage.setItem(
+                        "chatbotUISettings",
+                        JSON.stringify(uiSettingsToSave)
+                      );
+                      console.log(
+                        "Saved UI settings to localStorage from SettingsPanel:",
+                        uiSettingsToSave
+                      );
 
                       // Update form state immediately for real-time preview
                       // This ensures the watched values are updated

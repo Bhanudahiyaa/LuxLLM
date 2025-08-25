@@ -247,6 +247,7 @@
 
       .message.user {
         justify-content: flex-end;
+        margin-left: auto;
       }
 
       .message-content {
@@ -338,36 +339,39 @@
       .input-wrapper {
         display: flex;
         gap: 8px;
+        align-items: center;
       }
 
       .message-input {
         flex: 1;
         padding: 12px;
         border: 1px solid rgba(255, 255, 255, 0.2);
-        border-radius: 8px;
+        border-radius: var(--border-radius);
         background: rgba(255, 255, 255, 0.1);
         backdrop-filter: blur(12px);
-        color: inherit;
+        color: var(--text-color);
         font-size: 14px;
         transition: all 0.3s ease;
+        outline: none;
+        box-sizing: border-box;
       }
 
       .message-input:focus {
-        outline: none;
         background: rgba(255, 255, 255, 0.2);
         border-color: rgba(255, 255, 255, 0.4);
         transform: scale(1.02);
       }
 
       .message-input::placeholder {
-        color: rgba(255, 255, 255, 0.6);
+        color: var(--text-color);
+        opacity: 0.8;
       }
 
       .send-btn {
         padding: 12px;
         border: none;
-        border-radius: 8px;
-        background: currentColor;
+        border-radius: var(--border-radius);
+        background: var(--primary-color);
         color: white;
         cursor: pointer;
         display: flex;
@@ -375,6 +379,8 @@
         justify-content: center;
         transition: all 0.3s ease;
         box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        min-width: 44px;
+        height: 44px;
       }
 
       .send-btn:hover {
@@ -597,14 +603,14 @@
     </div>
 
     <script>
-      // EXACT same configuration structure as ChatbotPreview component
+      // Default configuration - will be overridden by editor settings
       let chatbotConfig = {
         name: "AI Assistant",
         theme: "modern",
-        primaryColor: "#10b981", // This will be mapped to userMsgColor
+        primaryColor: "#10b981",
         accentColor: "#34d399",
-        backgroundColor: "#1f2937", // This will be mapped to chatBgColor
-        textColor: "#f9fafb", // This will be mapped to botMsgColor
+        backgroundColor: "#1f2937",
+        textColor: "#f9fafb",
         borderRadius: 12,
         fontSize: 14,
         fontFamily: "Inter",
@@ -627,24 +633,27 @@
         if (configParam) {
           try {
             const decodedConfig = JSON.parse(decodeURIComponent(configParam));
+            console.log("🎯 Raw config from URL:", decodedConfig);
 
             // Map editor configuration to demo website configuration
             const mappedConfig = {
               name: decodedConfig.name || chatbotConfig.name,
               primaryColor:
-                decodedConfig.userMsgColor || chatbotConfig.primaryColor,
+                decodedConfig.user_msg_color || chatbotConfig.primaryColor,
               backgroundColor:
-                decodedConfig.chatBgColor || chatbotConfig.backgroundColor,
-              textColor: decodedConfig.botMsgColor || chatbotConfig.textColor,
+                decodedConfig.chat_bg || chatbotConfig.backgroundColor,
+              textColor: decodedConfig.bot_msg_color || chatbotConfig.textColor,
               borderRadius:
-                decodedConfig.borderRadius || chatbotConfig.borderRadius,
-              fontSize: decodedConfig.fontSize || chatbotConfig.fontSize,
-              fontFamily: decodedConfig.fontFamily || chatbotConfig.fontFamily,
+                decodedConfig.border_radius || chatbotConfig.borderRadius,
+              fontSize: decodedConfig.font_size || chatbotConfig.fontSize,
+              fontFamily: decodedConfig.font_family || chatbotConfig.fontFamily,
               welcomeMessage:
-                decodedConfig.welcomeMessage || chatbotConfig.welcomeMessage,
+                decodedConfig.welcome_message || chatbotConfig.welcomeMessage,
+              systemPrompt:
+                decodedConfig.system_prompt || chatbotConfig.systemPrompt,
               placeholder:
                 decodedConfig.placeholder || chatbotConfig.placeholder,
-              avatar: decodedConfig.avatar || chatbotConfig.avatar,
+              avatar: decodedConfig.avatar_url || chatbotConfig.avatar,
             };
 
             chatbotConfig = { ...chatbotConfig, ...mappedConfig };
@@ -667,6 +676,7 @@
           if (savedConfig) {
             try {
               const parsedConfig = JSON.parse(savedConfig);
+              console.log("🎯 Raw config from localStorage:", parsedConfig);
 
               // Map editor configuration to demo website configuration
               const mappedConfig = {
@@ -682,6 +692,8 @@
                 fontFamily: parsedConfig.fontFamily || chatbotConfig.fontFamily,
                 welcomeMessage:
                   parsedConfig.welcomeMessage || chatbotConfig.welcomeMessage,
+                systemPrompt:
+                  parsedConfig.systemPrompt || chatbotConfig.systemPrompt,
                 placeholder:
                   parsedConfig.placeholder || chatbotConfig.placeholder,
                 avatar: parsedConfig.avatar || chatbotConfig.avatar,
@@ -704,7 +716,90 @@
         // Show configuration debug
         showConfigDebug();
 
+        // Check for export configuration from editor
+        checkForExportConfig();
+
+        // Set up periodic configuration checking
+        setInterval(checkForExportConfig, 2000); // Check every 2 seconds
+
+        // Add manual refresh button for testing
+        addRefreshButton();
+
+        // Log current configuration state
         console.log("🎯 Demo chatbot loaded with config:", chatbotConfig);
+        console.log(
+          "🎯 localStorage exportChatbotConfig:",
+          localStorage.getItem("exportChatbotConfig")
+        );
+        console.log(
+          "🎯 localStorage chatbotConfig:",
+          localStorage.getItem("chatbotConfig")
+        );
+      }
+
+      // Check for export configuration from editor
+      function checkForExportConfig() {
+        const exportConfig = localStorage.getItem("exportChatbotConfig");
+        if (exportConfig) {
+          try {
+            const parsedExportConfig = JSON.parse(exportConfig);
+            console.log("🎯 Found export configuration:", parsedExportConfig);
+
+            // Map export configuration to demo configuration
+            const exportMappedConfig = {
+              name: parsedExportConfig.name || chatbotConfig.name,
+              primaryColor:
+                parsedExportConfig.userMsgColor || chatbotConfig.primaryColor,
+              backgroundColor:
+                parsedExportConfig.chatBgColor || chatbotConfig.backgroundColor,
+              textColor:
+                parsedExportConfig.botMsgColor || chatbotConfig.textColor,
+              borderRadius:
+                parsedExportConfig.borderRadius || chatbotConfig.borderRadius,
+              fontSize: parsedExportConfig.fontSize || chatbotConfig.fontSize,
+              fontFamily:
+                parsedExportConfig.fontFamily || chatbotConfig.fontFamily,
+              welcomeMessage:
+                parsedExportConfig.welcomeMessage ||
+                chatbotConfig.welcomeMessage,
+              systemPrompt:
+                parsedExportConfig.systemPrompt || chatbotConfig.systemPrompt,
+              placeholder:
+                parsedExportConfig.placeholder || chatbotConfig.placeholder,
+              avatar: parsedExportConfig.avatar || chatbotConfig.avatar,
+            };
+
+            // Update chatbot config with export settings
+            chatbotConfig = { ...chatbotConfig, ...exportMappedConfig };
+
+            // Re-apply styling with new configuration
+            applyChatbotStyling();
+
+            // Update configuration debug display
+            showConfigDebug();
+
+            console.log("🎯 Applied export configuration:", chatbotConfig);
+          } catch (error) {
+            console.error("Failed to parse export configuration:", error);
+          }
+        }
+      }
+
+      // Add manual refresh button for testing
+      function addRefreshButton() {
+        const debugDiv = document.getElementById("config-debug");
+        if (debugDiv) {
+          const refreshBtn = document.createElement("button");
+          refreshBtn.textContent = "🔄 Refresh Config from Editor";
+          refreshBtn.style.cssText =
+            "margin-top: 10px; padding: 8px 16px; background: #10b981; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px;";
+          refreshBtn.onclick = function () {
+            console.log("🔄 Manual refresh triggered");
+            checkForExportConfig();
+            showConfigDebug();
+          };
+          debugDiv.appendChild(refreshBtn);
+        }
       }
 
       // Apply EXACT same styling as ChatbotPreview component
@@ -717,6 +812,21 @@
         const input = document.getElementById("message-input");
         const sendBtn = document.getElementById("send-btn");
         const chatButton = document.getElementById("chat-button");
+
+        // Check if all elements exist before applying styles
+        if (
+          !header ||
+          !card ||
+          !avatar ||
+          !name ||
+          !welcomeMessage ||
+          !input ||
+          !sendBtn ||
+          !chatButton
+        ) {
+          console.warn("Some chatbot elements not found, skipping styling");
+          return;
+        }
 
         // Header styling - EXACT same as editor
         header.style.backgroundColor = chatbotConfig.primaryColor + "20";
@@ -733,10 +843,13 @@
         avatar.style.backgroundColor = chatbotConfig.primaryColor;
 
         // Display avatar image if available
-        if (chatbotConfig.avatar) {
+        console.log("🎯 Avatar config:", chatbotConfig.avatar);
+        if (chatbotConfig.avatar && chatbotConfig.avatar.trim() !== "") {
           avatar.innerHTML = `<img src="${chatbotConfig.avatar}" style="width:100%;height:100%;object-fit:cover;" alt="Avatar">`;
+          console.log("🎯 Avatar image loaded:", chatbotConfig.avatar);
         } else {
           avatar.innerHTML = "✨";
+          console.log("🎯 Using fallback avatar: ✨");
         }
 
         // Name styling - EXACT same as editor
@@ -755,7 +868,22 @@
         input.style.backgroundColor = "rgba(255, 255, 255, 0.1)";
         input.style.border = "1px solid rgba(255, 255, 255, 0.2)";
         input.style.backdropFilter = "blur(12px)";
+        input.style.outline = "none";
+        input.style.boxSizing = "border-box";
         input.placeholder = chatbotConfig.placeholder;
+
+        // Add focus effect to match ChatbotPreview
+        input.addEventListener("focus", function () {
+          this.style.background = "rgba(255, 255, 255, 0.2)";
+          this.style.borderColor = "rgba(255, 255, 255, 0.4)";
+          this.style.transform = "scale(1.02)";
+        });
+
+        input.addEventListener("blur", function () {
+          this.style.background = "rgba(255, 255, 255, 0.1)";
+          this.style.borderColor = "rgba(255, 255, 255, 0.2)";
+          this.style.transform = "scale(1)";
+        });
 
         // Send button styling - EXACT same as editor
         sendBtn.style.backgroundColor = chatbotConfig.primaryColor;
@@ -763,6 +891,8 @@
         sendBtn.style.color = "white";
         sendBtn.style.border = "none";
         sendBtn.style.boxShadow = "0 4px 6px -1px rgba(0, 0, 0, 0.1)";
+        sendBtn.style.minWidth = "44px";
+        sendBtn.style.height = "44px";
 
         // Chat button styling - EXACT same as editor
         chatButton.style.backgroundColor = chatbotConfig.primaryColor;
@@ -775,6 +905,26 @@
         if (configDebug && configDebugCode) {
           configDebug.style.display = "block";
           configDebugCode.textContent = JSON.stringify(chatbotConfig, null, 2);
+
+          // Show source of configuration
+          const sourceInfo = document.createElement("p");
+          sourceInfo.innerHTML = `<strong>Source:</strong> ${
+            localStorage.getItem("exportChatbotConfig")
+              ? "Editor (exportChatbotConfig)"
+              : "Default configuration"
+          }`;
+          sourceInfo.style.marginTop = "10px";
+          sourceInfo.style.fontSize = "14px";
+          sourceInfo.style.color = "#64748b";
+
+          // Remove existing source info if present
+          const existingSource =
+            configDebug.querySelector("p[style*='Source']");
+          if (existingSource) {
+            existingSource.remove();
+          }
+
+          configDebug.appendChild(sourceInfo);
         }
       }
 
@@ -873,14 +1023,86 @@
       }
 
       async function simulateAIResponse(userMessage) {
-        // Simulate API delay
-        await new Promise(resolve =>
-          setTimeout(resolve, 1000 + Math.random() * 1000)
-        );
+        // Use fallback response since no API configuration in demo
+        return getFallbackResponse(userMessage);
+      }
 
-        // Simple response logic based on user message
+      function getFallbackResponse(userMessage) {
+        // Use the actual system prompt from configuration for intelligent responses
+        const systemPrompt = chatbotConfig.systemPrompt || "";
         const lowerMessage = userMessage.toLowerCase();
 
+        // If we have a system prompt, use it to generate contextual responses
+        if (systemPrompt) {
+          // Simple contextual responses based on system prompt
+          if (
+            systemPrompt.toLowerCase().includes("portfolio") ||
+            systemPrompt.toLowerCase().includes("resume")
+          ) {
+            if (lowerMessage.includes("hello") || lowerMessage.includes("hi")) {
+              return "Hello! I'm your portfolio assistant. I can help you showcase your work, skills, and experience. What would you like to highlight today?";
+            } else if (
+              lowerMessage.includes("skill") ||
+              lowerMessage.includes("experience")
+            ) {
+              return "I'd be happy to help you present your skills and experience! What specific area would you like to focus on?";
+            } else if (
+              lowerMessage.includes("project") ||
+              lowerMessage.includes("work")
+            ) {
+              return "Great! I can help you showcase your projects. What type of work would you like to highlight?";
+            }
+          } else if (
+            systemPrompt.toLowerCase().includes("customer support") ||
+            systemPrompt.toLowerCase().includes("support")
+          ) {
+            if (lowerMessage.includes("hello") || lowerMessage.includes("hi")) {
+              return "Hello! I'm your customer support assistant. How can I help you today?";
+            } else if (
+              lowerMessage.includes("problem") ||
+              lowerMessage.includes("issue")
+            ) {
+              return "I'm here to help resolve your issue. Can you describe the problem you're experiencing?";
+            } else if (
+              lowerMessage.includes("refund") ||
+              lowerMessage.includes("return")
+            ) {
+              return "I can help you with refunds and returns. What's the situation?";
+            }
+          } else if (
+            systemPrompt.toLowerCase().includes("faq") ||
+            systemPrompt.toLowerCase().includes("question")
+          ) {
+            if (lowerMessage.includes("hello") || lowerMessage.includes("hi")) {
+              return "Hello! I'm your FAQ assistant. What questions do you have today?";
+            } else if (
+              lowerMessage.includes("how") ||
+              lowerMessage.includes("what") ||
+              lowerMessage.includes("why")
+            ) {
+              return "That's a great question! Let me help you find the information you need.";
+            }
+          } else if (
+            systemPrompt.toLowerCase().includes("sales") ||
+            systemPrompt.toLowerCase().includes("product")
+          ) {
+            if (lowerMessage.includes("hello") || lowerMessage.includes("hi")) {
+              return "Hello! I'm your sales assistant. I can help you find the perfect product or service. What are you looking for today?";
+            } else if (
+              lowerMessage.includes("price") ||
+              lowerMessage.includes("cost")
+            ) {
+              return "I'd be happy to help you with pricing information. What specific product or service are you interested in?";
+            } else if (
+              lowerMessage.includes("feature") ||
+              lowerMessage.includes("benefit")
+            ) {
+              return "Great question! Let me tell you about the key features and benefits.";
+            }
+          }
+        }
+
+        // Fallback responses based on user message
         if (lowerMessage.includes("hello") || lowerMessage.includes("hi")) {
           return "Hello! How can I assist you today?";
         } else if (lowerMessage.includes("help")) {
@@ -893,6 +1115,10 @@
         ) {
           return "Goodbye! Feel free to come back if you need anything else.";
         } else {
+          // Generate a more contextual response based on the system prompt
+          if (systemPrompt) {
+            return `Based on my role as ${chatbotConfig.name}, I'd be happy to help you with that. Can you tell me more about what you need?`;
+          }
           return "That's interesting! Tell me more about that.";
         }
       }

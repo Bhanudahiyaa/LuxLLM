@@ -128,10 +128,10 @@
     --primary: 122 90% 40%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 90%;
+    --secondary: 0 0% 95%;
     --secondary-foreground: 220 27% 5%;
 
-    --muted: 0 0% 85%;
+    --muted: 0 0% 100%;
     --muted-foreground: 220 15% 30%;
 
     --accent: 122 90% 40%;

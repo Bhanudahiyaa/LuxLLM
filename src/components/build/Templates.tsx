@@ -5,7 +5,6 @@ import {
   ArrowRight,
   Clipboard,
   Calendar,
-  X,
   Bot,
   Users,
   Zap,
@@ -314,20 +313,20 @@ export function Templates() {
 
       {/* Preview Modal */}
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-        <DialogContent className="bg-card border-border text-card-foreground max-w-2xl">
+        <DialogContent className="bg-background/95 border border-border text-foreground max-w-2xl backdrop-blur-sm shadow-2xl">
           <DialogHeader>
-            <div className="flex items-center justify-between">
-              <DialogTitle className="text-xl font-semibold">
-                {selectedTemplate?.name}
-              </DialogTitle>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setIsModalOpen(false)}
-                className="text-muted-foreground hover:text-foreground"
-              >
-                <X className="w-4 h-4" />
-              </Button>
+            <div className="flex items-center gap-3 mb-4">
+              <div className="p-2 bg-primary/10 rounded-lg">
+                <Bot className="w-5 h-5 text-primary" />
+              </div>
+              <div>
+                <DialogTitle className="text-2xl font-thin tracking-tight text-foreground">
+                  {selectedTemplate?.name}
+                </DialogTitle>
+                <p className="text-sm text-muted-foreground mt-1">
+                  Template Configuration
+                </p>
+              </div>
             </div>
           </DialogHeader>
 
@@ -337,22 +336,24 @@ export function Templates() {
               <div className="flex items-center justify-between">
                 <Badge
                   variant="secondary"
-                  className="bg-muted text-muted-foreground"
+                  className="bg-muted/50 text-muted-foreground px-2 py-0.5 rounded-full text-xs"
                 >
                   {selectedTemplate.category}
                 </Badge>
                 <div className="flex items-center space-x-2 text-sm text-muted-foreground">
                   <Calendar className="w-4 h-4" />
-                  <span>{selectedTemplate.created_at}</span>
+                  <span className="font-thin">
+                    {selectedTemplate.created_at}
+                  </span>
                 </div>
               </div>
 
               {/* Description */}
               <div>
-                <h4 className="font-medium text-foreground mb-2">
+                <h4 className="text-lg font-thin text-foreground mb-3">
                   Description
                 </h4>
-                <p className="text-muted-foreground">
+                <p className="text-muted-foreground font-thin leading-relaxed">
                   {selectedTemplate.description}
                 </p>
               </div>
@@ -360,15 +361,17 @@ export function Templates() {
               {/* Heading and Subheading */}
               {(selectedTemplate.heading || selectedTemplate.subheading) && (
                 <div>
-                  <h4 className="font-medium text-foreground mb-2">Preview</h4>
-                  <div className="bg-muted/20 rounded-lg p-4 border border-border">
+                  <h4 className="text-lg font-thin text-foreground mb-3">
+                    Preview
+                  </h4>
+                  <div className="bg-muted/30 rounded-2xl p-4 border border-border">
                     {selectedTemplate.heading && (
-                      <h5 className="font-semibold text-foreground mb-1">
+                      <h5 className="font-thin text-foreground mb-2 text-lg">
                         {selectedTemplate.heading}
                       </h5>
                     )}
                     {selectedTemplate.subheading && (
-                      <p className="text-muted-foreground text-sm">
+                      <p className="text-muted-foreground text-sm font-thin">
                         {selectedTemplate.subheading}
                       </p>
                     )}
@@ -378,29 +381,28 @@ export function Templates() {
 
               {/* System Prompt */}
               <div>
-                <h4 className="font-medium text-foreground mb-2">
+                <h4 className="text-lg font-thin text-foreground mb-3">
                   System Prompt
                 </h4>
-                <div className="bg-muted/20 rounded-lg p-4 border border-border">
-                  <p className="text-muted-foreground text-sm font-mono">
+                <div className="bg-muted/30 rounded-2xl p-4 border border-border">
+                  <p className="text-muted-foreground text-sm font-mono font-thin">
                     {selectedTemplate.system_prompt}
                   </p>
                 </div>
               </div>
 
               {/* Actions */}
-              <div className="flex justify-between items-center pt-4 gap-3">
+              <div className="flex justify-between items-center pt-6 gap-3">
                 <Button
-                  variant="outline"
                   onClick={() => handleCustomizeTemplate(selectedTemplate)}
-                  className="border-border"
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-6"
                 >
                   Configure Chatbot
                 </Button>
                 <Button
                   variant="outline"
                   onClick={() => setIsModalOpen(false)}
-                  className="border-border text-muted-foreground hover:bg-muted"
+                  className="border-border text-muted-foreground hover:text-foreground hover:bg-muted/20"
                 >
                   Cancel
                 </Button>

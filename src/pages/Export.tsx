@@ -625,14 +625,49 @@ export default function ExportPage() {
           <div className="mb-8">
             <div className="flex items-center gap-3 mb-4">
               <Code className="w-8 h-8 text-primary" />
-              <h1 className="text-3xl font-bold text-foreground">
+              <h1 className="text-3xl font-thin tracking-tight text-foreground">
                 Export Chatbot
               </h1>
             </div>
-            <p className="text-muted-foreground text-lg">
+            <p className="text-muted-foreground mt-2 font-thin">
               Seamlessly integrate your AI chatbot into any website with our
               elegant embed solutions.
             </p>
+            <div className="flex items-center gap-3 mt-6">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  // Save current chatbot config to localStorage for editor
+                  if (chatbotConfig) {
+                    const editorData = {
+                      name: chatbotConfig.name,
+                      avatar_url: chatbotConfig.avatar,
+                      chat_bg: chatbotConfig.chatBgColor,
+                      border_color: chatbotConfig.chatBorderColor,
+                      user_msg_color: chatbotConfig.userMsgColor,
+                      bot_msg_color: chatbotConfig.botMsgColor,
+                      system_prompt: chatbotConfig.systemPrompt,
+                      // Add any other fields that need to be preserved
+                    };
+                    localStorage.setItem(
+                      "selectedAgent",
+                      JSON.stringify(editorData)
+                    );
+                  }
+                  // Navigate back to editor with agentId if available
+                  if (agentId) {
+                    window.location.href = `/editor?agentId=${agentId}`;
+                  } else {
+                    window.location.href = "/editor";
+                  }
+                }}
+                className="text-muted-foreground hover:text-foreground"
+              >
+                <Palette className="h-4 w-4 mr-2" />
+                Go Back to Edit
+              </Button>
+            </div>
           </div>
 
           {/* Two Column Layout */}
@@ -806,6 +841,40 @@ export default function ExportPage() {
                 </div>
               </motion.article>
 
+              {/* Success Message - Appear after creating embed */}
+              {embedCode && (
+                <motion.article
+                  className="group relative rounded-2xl border bg-card/20 text-card-foreground p-6 shadow-sm hover:shadow-md transition mb-6"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-xs bg-muted/50 text-muted-foreground px-2 py-0.5 rounded-full">
+                      Success
+                    </span>
+                    <div className="text-muted-foreground transition-colors duration-200 group-hover:text-green-500">
+                      <CheckCircle size={20} />
+                    </div>
+                  </div>
+                  <div className="space-y-4">
+                    <h3 className="text-lg font-thin text-foreground mb-3 group-hover:text-primary transition-colors duration-200">
+                      Embed Created Successfully
+                    </h3>
+                    <p className="text-sm font-thin text-muted-foreground mb-4">
+                      Your chatbot is now ready to be embedded on any website
+                    </p>
+                    <div className="flex items-center space-x-2">
+                      <CheckCircle className="w-5 h-5 text-green-500" />
+                      <span className="text-sm text-foreground">
+                        Embed created successfully! Your chatbot is ready to
+                        use.
+                      </span>
+                    </div>
+                  </div>
+                </motion.article>
+              )}
+
               {/* API Configuration */}
               <motion.article className="group relative rounded-2xl border bg-card/20 text-card-foreground p-6 shadow-sm hover:shadow-md transition">
                 <div className="flex items-center justify-between mb-4">
@@ -837,7 +906,7 @@ export default function ExportPage() {
                         onClick={() =>
                           copyToClipboard(
                             "https://lux-llm-prod.vercel.app/api/public-chat",
-                            "api"
+                            "text"
                           )
                         }
                         size="sm"
@@ -852,7 +921,7 @@ export default function ExportPage() {
                     <label className="text-sm font-medium text-muted-foreground">
                       Required Headers
                     </label>
-                    <pre className="bg-muted p-3 rounded text-xs font-mono">
+                    <pre className="bg-muted p-3 rounded text-xs font-xs font-mono">
                       Content-Type: application/json
                     </pre>
                   </div>
@@ -992,78 +1061,57 @@ export default function ExportPage() {
                 </div>
               </motion.article>
 
-              {/* See Live Demo */}
-              <motion.article className="group relative rounded-2xl border bg-card/20 text-card-foreground p-6 shadow-sm hover:shadow-md transition">
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs bg-muted/50 text-muted-foreground px-2 py-0.5 rounded-full">
-                    Live Demo
-                  </span>
-                  <div className="text-muted-foreground transition-colors duration-200 group-hover:text-green-500">
-                    <Globe size={20} />
+              {/* See Live Demo - Only show after creating embed */}
+              {embedCode && (
+                <motion.article
+                  className="group relative rounded-2xl border bg-card/20 text-card-foreground p-6 shadow-sm hover:shadow-md transition"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-xs bg-muted/50 text-muted-foreground px-2 py-0.5 rounded-full">
+                      Live Demo
+                    </span>
+                    <div className="text-muted-foreground transition-colors duration-200 group-hover:text-green-500">
+                      <Globe size={20} />
+                    </div>
                   </div>
-                </div>
-                <div className="space-y-4">
-                  <h3 className="text-lg font-thin text-foreground mb-3 group-hover:text-primary transition-colors duration-200">
-                    See Live Demo
-                  </h3>
-                  <p className="text-sm font-thin text-muted-foreground mb-4">
-                    See your chatbot working on a real demo website
-                  </p>
                   <div className="space-y-4">
-                    <p className="text-sm text-muted-foreground">
-                      Experience your chatbot in a real website environment.
-                      This demo shows exactly how your chatbot will appear and
-                      function when embedded on any website.
-                    </p>
-                    <Button
-                      onClick={() => {
-                        if (chatbotConfig) {
-                          localStorage.setItem(
-                            "exportChatbotConfig",
-                            JSON.stringify(chatbotConfig)
-                          );
-                        }
-                        window.open("/demo-website.html", "_blank");
-                      }}
-                      className="w-full"
-                      variant="default"
-                    >
-                      <Globe className="w-4 h-4 mr-2" />
+                    <h3 className="text-lg font-thin text-foreground mb-3 group-hover:text-primary transition-colors duration-200">
                       See Live Demo
-                    </Button>
+                    </h3>
+                    <p className="text-sm font-thin text-muted-foreground mb-4">
+                      See your chatbot working on a real demo website
+                    </p>
+                    <div className="space-y-4">
+                      <p className="text-sm text-muted-foreground">
+                        Experience your chatbot in a real website environment.
+                        This demo shows exactly how your chatbot will appear and
+                        function when embedded on any website.
+                      </p>
+                      <Button
+                        onClick={() => {
+                          if (chatbotConfig) {
+                            localStorage.setItem(
+                              "exportChatbotConfig",
+                              JSON.stringify(chatbotConfig)
+                            );
+                          }
+                          window.open("/demo-website.html", "_blank");
+                        }}
+                        className="w-full"
+                        variant="default"
+                      >
+                        <Globe className="w-4 h-4 mr-2" />
+                        See Live Demo
+                      </Button>
+                    </div>
                   </div>
-                </div>
-              </motion.article>
+                </motion.article>
+              )}
             </div>
           </div>
-
-          {/* Success Message - Appear after creating embed */}
-          {embedCode && (
-            <motion.article className="group relative rounded-2xl border bg-card/20 text-card-foreground p-6 shadow-sm hover:shadow-md transition mb-6 mt-8">
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-xs bg-muted/50 text-muted-foreground px-2 py-0.5 rounded-full">
-                  Success
-                </span>
-                <div className="text-muted-foreground transition-colors duration-200 group-hover:text-green-500">
-                  <CheckCircle size={20} />
-                </div>
-              </div>
-              <div className="space-y-4">
-                <h3 className="text-lg font-thin text-foreground mb-3 group-hover:text-primary transition-colors duration-200">
-                  Embed Created Successfully
-                </h3>
-                <p className="text-sm font-thin text-muted-foreground mb-4">
-                  Your chatbot is now ready to be embedded on any website
-                </p>
-                <div className="flex items-center space-x-2">
-                  <CheckCircle className="w-5 h-5 text-green-500" />
-                  <span className="text-sm text-foreground">
-                    Embed created successfully! Your chatbot is ready to use.
-                  </span>
-                </div>
-              </div>
-            </motion.article>
-          )}
 
           {/* Platform Integrations - Full Width at Bottom */}
           <motion.article className="group relative rounded-2xl border bg-card/20 text-card-foreground p-6 shadow-sm hover:shadow-md transition">

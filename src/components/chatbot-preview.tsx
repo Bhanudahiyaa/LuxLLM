@@ -183,35 +183,7 @@ export function ChatbotPreview({ config }: ChatbotPreviewProps) {
       : 0.3;
 
   return (
-    <div className="relative h-[600px] bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-900 rounded-lg overflow-hidden">
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.3),transparent_50%)]" />
-        <motion.div
-          className="absolute top-10 left-10 w-20 h-20 bg-blue-400/20 rounded-full blur-xl"
-          animate={{
-            x: [0, 50, 0],
-            y: [0, -30, 0],
-          }}
-          transition={{
-            duration: 8,
-            repeat: Number.POSITIVE_INFINITY,
-            ease: "easeInOut",
-          }}
-        />
-        <motion.div
-          className="absolute bottom-10 right-10 w-16 h-16 bg-purple-400/20 rounded-full blur-xl"
-          animate={{
-            x: [0, -40, 0],
-            y: [0, 20, 0],
-          }}
-          transition={{
-            duration: 10,
-            repeat: Number.POSITIVE_INFINITY,
-            ease: "easeInOut",
-          }}
-        />
-      </div>
-
+    <div className="relative h-[447px] bg-transparent rounded-lg overflow-hidden">
       {/* Chatbot Widget */}
       <div
         className={`absolute ${

@@ -2,9 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { motion } from "framer-motion";
-import React, { useState, useEffect } from "react";
-import { useForm } from "react-hook-form";
-import { useSearchParams, useNavigate } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -20,6 +18,10 @@ import {
   Palette,
   User,
   Bot,
+  ArrowLeft,
+  Download,
+  Send,
+  Lock,
 } from "lucide-react";
 import {
   Dialog,
@@ -36,7 +38,6 @@ import {
   useChatbotSettingsService,
   ChatbotSettingsData,
 } from "../hooks/chatbotSettingsService";
-import { toast } from "sonner";
 import ReactMarkdown from "react-markdown";
 
 // Types
@@ -339,64 +340,92 @@ export function ChatbotEditor() {
     <div className="min-h-screen bg-background">
       <div className="container mx-auto p-6">
         {/* Header */}
-        <div className="flex items-center justify-between mb-8">
-          <div className="flex items-center space-x-4">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => navigate("/build")}
-              className="text-muted-foreground hover:text-foreground"
-            >
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Build
-            </Button>
-            <h1 className="text-2xl font-bold text-foreground">
+        <div className="mb-8">
+          <div className="flex items-center gap-3 mb-4">
+            <Code className="w-8 h-8 text-primary" />
+            <h1 className="text-3xl font-thin tracking-tight text-foreground">
               Chatbot Editor
             </h1>
           </div>
-          <div className="flex space-x-3">
-            <Button
-              onClick={handleSubmit(onSubmit)}
-              disabled={saving}
-              className="bg-green-600 hover:bg-green-700 text-white rounded-xl px-6 py-2 shadow-lg"
-            >
-              <Save className="w-4 h-4 mr-2" />
-              {saving ? "Saving..." : "Save Changes"}
-            </Button>
-            <Button
-              onClick={() => setExportModalOpen(true)}
-              variant="outline"
-              className="rounded-xl px-6 py-2 shadow-lg"
-            >
-              <Download className="w-4 h-4 mr-2" />
-              Export Code
-            </Button>
-          </div>
+                      <p className="text-muted-foreground mt-2 font-thin">
+              Customize the UI appearance of your agent
+            </p>
+            <div className="flex items-center gap-3 mt-6">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => navigate("/build")}
+                className="text-muted-foreground hover:text-foreground"
+              >
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Back to Build
+              </Button>
+              <Button
+                onClick={handleSubmit(onSubmit)}
+                disabled={saving}
+                className="w-fit"
+              >
+                <Palette className="w-4 h-4 mr-2" />
+                Design & Preview
+              </Button>
+              <Button
+                onClick={() => setExportModalOpen(true)}
+                variant="outline"
+                className="w-fit"
+              >
+                <Download className="w-4 h-4 mr-2" />
+                Export Code
+              </Button>
+            </div>
         </div>
 
         {/* Main Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Left Panel - Customization */}
-          <div className="lg:col-span-2">
-            <Card className="bg-card border-border shadow-lg">
-              <CardHeader>
-                <CardTitle className="text-foreground">
-                  UI Customization
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-6">
+          <div className="space-y-6">
+            {/* Customization Panel */}
+            <motion.article className="group relative rounded-2xl border bg-card/20 text-card-foreground p-6 shadow-sm hover:shadow-md transition">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-xs bg-muted/50 text-muted-foreground px-2 py-0.5 rounded-full">
+                  Customization Panel
+                </span>
+                <div className="text-muted-foreground transition-colors duration-200 group-hover:text-primary">
+                  <Bot size={20} />
+                </div>
+              </div>
+              
+              {/* Tabs */}
+              <div className="flex space-x-1 mb-6 p-1 bg-muted/20 rounded-lg">
+                <button className="px-3 py-2 text-sm rounded-md bg-muted/50 text-muted-foreground">
+                  Themes
+                </button>
+                <button className="px-3 py-2 text-sm rounded-md bg-primary text-primary-foreground">
+                  Appearance
+                </button>
+                <button className="px-3 py-2 text-sm rounded-md bg-muted/50 text-muted-foreground">
+                  Behavior
+                </button>
+                <button className="px-3 py-2 text-sm rounded-md bg-muted/50 text-muted-foreground">
+                  Messages
+                </button>
+              </div>
+
+              <div className="space-y-6">
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
                   {/* Display Name */}
                   <div>
-                    <Label htmlFor="name" className="text-foreground">
-                      Display Name
+                    <Label htmlFor="name" className="text-sm font-medium text-foreground mb-2 block">
+                      Chatbot Name
                     </Label>
-                    <Input
-                      id="name"
-                      {...register("name", { required: "Name is required" })}
-                      className="bg-background border-border text-foreground"
-                      placeholder="My Chatbot"
-                    />
+                    <div className="flex items-center space-x-2">
+                      <Input
+                        id="name"
+                        {...register("name", { required: "Name is required" })}
+                        className="bg-background border-border text-foreground"
+                        placeholder="My Chatbot"
+                      />
+                      <Lock className="w-4 h-4 text-muted-foreground" />
+                    </div>
                     {errors.name && (
                       <p className="text-destructive text-sm mt-1">
                         {errors.name.message}
@@ -404,80 +433,17 @@ export function ChatbotEditor() {
                     )}
                   </div>
 
-                  {/* Avatar */}
-                  <div>
-                    <Label className="text-foreground mb-2 block">Avatar</Label>
-                    <div className="flex items-center space-x-4">
-                      <Avatar className="w-16 h-16">
-                        <AvatarImage src={avatarUrl} />
-                        <AvatarFallback className="bg-muted">
-                          <Bot className="w-8 h-8 text-muted-foreground" />
-                        </AvatarFallback>
-                      </Avatar>
-                      <div className="flex-1">
-                        <Input
-                          {...register("avatar_url")}
-                          className="bg-background border-border text-foreground"
-                          placeholder="https://example.com/avatar.png"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Chat Background */}
+                  {/* Color Customization */}
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <Label htmlFor="chat_bg" className="text-foreground">
-                        Chat Background
-                      </Label>
-                      <div className="flex space-x-2">
-                        <Input
-                          type="color"
-                          {...register("chat_bg")}
-                          className="w-12 h-10 p-1 bg-background border-border"
-                        />
-                        <Input
-                          {...register("chat_bg")}
-                          className="flex-1 bg-background border-border text-foreground"
-                          placeholder="#ffffff"
-                        />
-                      </div>
-                    </div>
-
-                    {/* Border Color */}
-                    <div>
-                      <Label htmlFor="border_color" className="text-foreground">
-                        Border Color
-                      </Label>
-                      <div className="flex space-x-2">
-                        <Input
-                          type="color"
-                          {...register("border_color")}
-                          className="w-12 h-10 p-1 bg-background border-border"
-                        />
-                        <Input
-                          {...register("border_color")}
-                          className="flex-1 bg-background border-border text-foreground"
-                          placeholder="#000000"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Message Colors */}
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <Label
-                        htmlFor="user_msg_color"
-                        className="text-foreground"
-                      >
-                        User Message
+                      <Label htmlFor="user_msg_color" className="text-sm font-medium text-foreground mb-2 block">
+                        Primary Color
                       </Label>
                       <div className="flex space-x-2">
                         <Input
                           type="color"
                           {...register("user_msg_color")}
-                          className="w-12 h-10 p-1 bg-background border-border"
+                          className="w-12 h-10 p-1 bg-background border-border rounded-lg"
                         />
                         <Input
                           {...register("user_msg_color")}
@@ -486,32 +452,63 @@ export function ChatbotEditor() {
                         />
                       </div>
                     </div>
-
                     <div>
-                      <Label
-                        htmlFor="bot_msg_color"
-                        className="text-foreground"
-                      >
-                        Bot Message
+                      <Label htmlFor="chat_bg" className="text-sm font-medium text-foreground mb-2 block">
+                        Background Color
                       </Label>
                       <div className="flex space-x-2">
                         <Input
                           type="color"
-                          {...register("bot_msg_color")}
-                          className="w-12 h-10 p-1 bg-background border-border"
+                          {...register("chat_bg")}
+                          className="w-12 h-10 p-1 bg-background border-border rounded-lg"
                         />
                         <Input
-                          {...register("bot_msg_color")}
+                          {...register("chat_bg")}
                           className="flex-1 bg-background border-border text-foreground"
-                          placeholder="#f3f4f6"
+                          placeholder="#ffffff"
                         />
                       </div>
                     </div>
                   </div>
 
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="border_color" className="text-sm font-medium text-foreground mb-2 block">
+                        Text Color
+                      </Label>
+                      <div className="flex space-x-2">
+                        <Input
+                          type="color"
+                          {...register("border_color")}
+                          className="w-12 h-10 p-1 bg-background border-border rounded-lg"
+                        />
+                        <Input
+                          {...register("border_color")}
+                          className="flex-1 bg-background border-border text-foreground"
+                          placeholder="#000000"
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <Label htmlFor="border_radius" className="text-sm font-medium text-foreground mb-2 block">
+                        Border Radius
+                      </Label>
+                      <div className="flex items-center space-x-2">
+                        <input
+                          type="range"
+                          min="0"
+                          max="24"
+                          defaultValue="12"
+                          className="flex-1"
+                        />
+                        <span className="text-sm text-muted-foreground w-12">12px</span>
+                        </div>
+                    </div>
+                  </div>
+
                   {/* System Prompt */}
                   <div>
-                    <Label htmlFor="system_prompt" className="text-foreground">
+                    <Label htmlFor="system_prompt" className="text-sm font-medium text-foreground mb-2 block">
                       System Prompt
                     </Label>
                     <Textarea
@@ -529,164 +526,184 @@ export function ChatbotEditor() {
                     )}
                   </div>
                 </form>
-              </CardContent>
-            </Card>
+              </div>
+            </motion.article>
           </div>
 
-          {/* Right Panel - Chat Preview */}
-          <div
-            className="lg:col-span-3 flex flex-col rounded-xl shadow-lg"
-            style={{
-              backgroundColor: chatBg || "#ffffff",
-              border: `2px solid ${borderColor || "#000000"}`,
-            }}
-          >
-            {/* Chat Header */}
-            <div
-              className="p-6 border-b rounded-t-xl"
-              style={{ borderColor: borderColor || "#000000" }}
-            >
-              <div className="flex items-center space-x-3">
-                <Avatar>
-                  <AvatarImage src={avatarUrl} />
-                  <AvatarFallback className="bg-muted">
-                    <Bot className="w-5 h-5 text-muted-foreground" />
-                  </AvatarFallback>
-                </Avatar>
-                <div>
-                  <h2 className="text-xl font-semibold text-foreground mb-2">
-                    {chatName || "Chat Preview"}
-                  </h2>
-                  <p className="text-muted-foreground">
-                    Test your chatbot in real-time
-                  </p>
+                    {/* Right Panel - Live Preview */}
+          <div className="space-y-6">
+            {/* Live Preview */}
+            <motion.article className="group relative rounded-2xl border bg-card/20 text-card-foreground p-6 shadow-sm hover:shadow-md transition">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-xs bg-muted/50 text-muted-foreground px-2 py-0.5 rounded-full">
+                  Live Preview
+                </span>
+                <div className="text-muted-foreground transition-colors duration-200 group-hover:text-primary">
+                  <MessageCircle size={20} />
                 </div>
               </div>
-            </div>
+              
+              <p className="text-sm font-thin text-muted-foreground mb-4">
+                See your changes in real-time
+              </p>
 
-            {/* Chat Messages */}
-            <ScrollArea className="flex-1 p-6">
-              <div className="space-y-4">
-                {chatMessages.map(message => (
-                  <motion.div
-                    key={message.id}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className={`flex ${
-                      message.role === "user" ? "justify-end" : "justify-start"
-                    }`}
-                  >
-                    <div
-                      className={`flex items-start space-x-2 max-w-xs lg:max-w-md ${
-                        message.role === "user"
-                          ? "flex-row-reverse space-x-reverse"
-                          : ""
-                      }`}
-                    >
-                      <Avatar className="w-8 h-8">
-                        {message.role === "user" ? (
-                          <AvatarFallback className="bg-primary">
-                            <User className="w-4 h-4 text-primary-foreground" />
-                          </AvatarFallback>
-                        ) : (
-                          <>
+              <div
+                className="flex flex-col rounded-xl shadow-lg overflow-hidden"
+                style={{
+                  backgroundColor: chatBg || "#ffffff",
+                  border: `2px solid ${borderColor || "#000000"}`,
+                }}
+              >
+                {/* Chat Header */}
+                <div
+                  className="p-6 border-b rounded-t-xl"
+                  style={{ borderColor: borderColor || "#000000" }}
+                >
+                  <div className="flex items-center space-x-3">
+                    <Avatar>
+                      <AvatarImage src={avatarUrl} />
+                      <AvatarFallback className="bg-muted">
+                        <Bot className="w-5 h-5 text-muted-foreground" />
+                      </AvatarFallback>
+                    </Avatar>
+                    <div>
+                      <h2 className="text-xl font-thin text-foreground mb-2">
+                        {chatName || "Chat Preview"}
+                      </h2>
+                      <p className="text-muted-foreground font-thin">
+                        Test your chatbot in real-time
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Chat Messages */}
+                <ScrollArea className="flex-1 p-6">
+                  <div className="space-y-4">
+                    {chatMessages.map(message => (
+                      <motion.div
+                        key={message.id}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className={`flex ${
+                          message.role === "user"
+                            ? "justify-end"
+                            : "justify-start"
+                        }`}
+                      >
+                        <div
+                          className={`flex items-start space-x-2 max-w-xs lg:max-w-md ${
+                            message.role === "user"
+                              ? "flex-row-reverse space-x-reverse"
+                              : ""
+                          }`}
+                        >
+                          <Avatar className="w-8 h-8">
+                            {message.role === "user" ? (
+                              <AvatarFallback className="bg-primary">
+                                <User className="w-4 h-4 text-primary-foreground" />
+                              </AvatarFallback>
+                            ) : (
+                              <>
+                                <AvatarImage src={avatarUrl} />
+                                <AvatarFallback className="bg-muted">
+                                  <Bot className="w-4 h-4 text-muted-foreground" />
+                                </AvatarFallback>
+                              </>
+                            )}
+                          </Avatar>
+                          <div
+                            className="p-3 rounded-lg"
+                            style={{
+                              backgroundColor:
+                                message.role === "user"
+                                  ? userMsgColor || "#3b82f6"
+                                  : botMsgColor || "#f3f4f6",
+                              color:
+                                message.role === "user" ? "#ffffff" : "#374151",
+                            }}
+                          >
+                            {message.role === "assistant" ? (
+                              <ReactMarkdown>{message.content}</ReactMarkdown>
+                            ) : (
+                              message.content
+                            )}
+                          </div>
+                        </div>
+                      </motion.div>
+                    ))}
+
+                    {/* Typing Indicator */}
+                    {isTyping && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="flex justify-start"
+                      >
+                        <div className="flex items-start space-x-2 max-w-xs lg:max-w-md">
+                          <Avatar className="w-8 h-8">
                             <AvatarImage src={avatarUrl} />
                             <AvatarFallback className="bg-muted">
                               <Bot className="w-4 h-4 text-muted-foreground" />
                             </AvatarFallback>
-                          </>
-                        )}
-                      </Avatar>
-                      <div
-                        className="p-3 rounded-lg"
-                        style={{
-                          backgroundColor:
-                            message.role === "user"
-                              ? userMsgColor || "#3b82f6"
-                              : botMsgColor || "#f3f4f6",
-                          color:
-                            message.role === "user" ? "#ffffff" : "#374151",
-                        }}
-                      >
-                        {message.role === "assistant" ? (
-                          <ReactMarkdown>{message.content}</ReactMarkdown>
-                        ) : (
-                          message.content
-                        )}
-                      </div>
-                    </div>
-                  </motion.div>
-                ))}
-
-                {/* Typing Indicator */}
-                {isTyping && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="flex justify-start"
-                  >
-                    <div className="flex items-start space-x-2 max-w-xs lg:max-w-md">
-                      <Avatar className="w-8 h-8">
-                        <AvatarImage src={avatarUrl} />
-                        <AvatarFallback className="bg-muted">
-                          <Bot className="w-4 h-4 text-muted-foreground" />
-                        </AvatarFallback>
-                      </Avatar>
-                      <div
-                        className="p-3 rounded-lg"
-                        style={{
-                          backgroundColor: botMsgColor || "#f3f4f6",
-                        }}
-                      >
-                        <div className="flex space-x-1">
-                          <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                          </Avatar>
                           <div
-                            className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"
-                            style={{ animationDelay: "0.1s" }}
-                          ></div>
-                          <div
-                            className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"
-                            style={{ animationDelay: "0.2s" }}
-                          ></div>
+                            className="p-3 rounded-lg"
+                            style={{
+                              backgroundColor: botMsgColor || "#f3f4f6",
+                            }}
+                          >
+                            <div className="flex space-x-1">
+                              <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                              <div
+                                className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"
+                                style={{ animationDelay: "0.1s" }}
+                              ></div>
+                              <div
+                                className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"
+                                style={{ animationDelay: "0.2s" }}
+                              ></div>
+                            </div>
+                          </div>
                         </div>
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-              </div>
-            </ScrollArea>
+                      </motion.div>
+                    )}
+                  </div>
+                </ScrollArea>
 
-            {/* Chat Input */}
-            <div
-              className="p-6 border-t rounded-b-xl"
-              style={{ borderColor: borderColor || "#000000" }}
-            >
-              <div className="flex items-center space-x-3">
-                <Input
-                  value={currentMessage}
-                  onChange={e => setCurrentMessage(e.target.value)}
-                  onKeyDown={e => {
-                    if (e.key === "Enter" && !e.shiftKey) {
-                      e.preventDefault();
-                      sendMessage();
-                    }
-                  }}
-                  placeholder="Type a message to test your chatbot..."
-                  className="bg-background border-border text-foreground flex-1"
-                  disabled={isTyping}
-                  style={{
-                    borderColor: borderColor || "#000000",
-                  }}
-                />
-                <Button
-                  onClick={sendMessage}
-                  disabled={!currentMessage.trim() || isTyping}
-                  className="bg-blue-600 hover:bg-blue-700 rounded-xl"
+                {/* Chat Input */}
+                <div
+                  className="p-6 border-t rounded-b-xl"
+                  style={{ borderColor: borderColor || "#000000" }}
                 >
-                  <Send className="w-4 h-4" />
-                </Button>
+                  <div className="flex items-center space-x-3">
+                    <Input
+                      value={currentMessage}
+                      onChange={e => setCurrentMessage(e.target.value)}
+                      onKeyDown={e => {
+                        if (e.key === "Enter" && !e.shiftKey) {
+                          e.preventDefault();
+                          sendMessage();
+                        }
+                      }}
+                      placeholder="Type a message to test your chatbot..."
+                      className="bg-background border-border text-foreground flex-1"
+                      disabled={isTyping}
+                      style={{
+                        borderColor: borderColor || "#000000",
+                      }}
+                    />
+                    <Button
+                      onClick={sendMessage}
+                      disabled={!currentMessage.trim() || isTyping}
+                      className="bg-blue-600 hover:bg-blue-700 rounded-xl"
+                    >
+                      <Send className="w-4 h-4" />
+                    </Button>
+                  </div>
+                </div>
               </div>
-            </div>
+            </motion.article>
           </div>
         </div>
       </div>

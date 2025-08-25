@@ -75,6 +75,11 @@ export function useAgentService() {
             heading: agentData.heading || null,
             subheading: agentData.subheading || null,
             system_prompt: agentData.system_prompt || null,
+            chat_bg_color: agentData.chat_bg_color || null,
+            chat_border_color: agentData.chat_border_color || null,
+            user_msg_color: agentData.user_msg_color || null,
+            bot_msg_color: agentData.bot_msg_color || null,
+            chat_name: agentData.chat_name || null,
           },
         ])
         .select()

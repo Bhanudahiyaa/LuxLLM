@@ -765,9 +765,19 @@ export default function ChatbotEditor() {
   // Save chatbot settings
   const onSubmit = async (data: ChatbotFormData) => {
     setSaving(true);
+
+    // Show loading toast
+    toast.loading("Saving chatbot...", {
+      id: "save-chatbot",
+    });
+
     try {
       if (agentId && agent) {
         // Update existing agent
+        toast.loading("Updating chatbot...", {
+          id: "save-chatbot",
+        });
+
         const { data: updatedAgent, error: updateError } = await updateAgent(
           agentId,
           {
@@ -786,13 +796,21 @@ export default function ChatbotEditor() {
         );
 
         if (updateError) {
-          toast.error("Failed to update agent: " + updateError);
+          toast.error("Failed to update agent: " + updateError, {
+            id: "save-chatbot",
+          });
           return;
         }
 
-        toast.success("Chatbot updated successfully!");
+        toast.success("Chatbot updated successfully!", {
+          id: "save-chatbot",
+        });
       } else {
         // Create a new agent with the chatbot settings
+        toast.loading("Creating chatbot...", {
+          id: "save-chatbot",
+        });
+
         const { data: newAgent, error: createError } = await createAgent({
           name: data.name,
           avatar_url: data.avatar_url,
@@ -808,11 +826,15 @@ export default function ChatbotEditor() {
         });
 
         if (createError) {
-          toast.error("Failed to create agent: " + createError);
+          toast.error("Failed to create agent: " + createError, {
+            id: "save-chatbot",
+          });
           return;
         }
 
-        toast.success("Chatbot created successfully!");
+        toast.success("Chatbot created successfully!", {
+          id: "save-chatbot",
+        });
 
         // Navigate to My Agents page for new agents
         navigate("/build/agents");
@@ -835,7 +857,9 @@ export default function ChatbotEditor() {
       console.log("Updated localStorage with agent data:", agentDataToSave);
     } catch (error) {
       console.error("Error saving:", error);
-      toast.error("Failed to save chatbot");
+      toast.error("Failed to save chatbot", {
+        id: "save-chatbot",
+      });
     } finally {
       setSaving(false);
     }
@@ -988,43 +1012,201 @@ document.addEventListener('DOMContentLoaded', function() {
         <main className="flex-1 p-6">
           {/* Page Header */}
           <div className="mb-8">
-            <div className="flex items-center gap-4 mb-4">
+            <div className="flex items-center gap-3 mb-4">
+              <Code className="w-8 h-8 text-primary" />
+              <h1 className="text-3xl font-thin tracking-tight text-foreground">
+                {agent ? `Customize ${agent.name}` : "Chatbot Customization"}
+              </h1>
+            </div>
+            <p className="text-muted-foreground mt-2 font-thin">
+              {agent
+                ? "Customize the UI appearance of your agent"
+                : "Design your perfect chatbot interface"}
+            </p>
+            <div className="flex items-center gap-3 mt-6">
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => navigate("/build")}
-                className="flex items-center gap-2 text-muted-foreground hover:text-foreground"
+                className="text-muted-foreground hover:text-foreground"
               >
-                <ArrowLeft className="h-4 w-4" />
+                <ArrowLeft className="h-4 w-4 mr-2" />
                 Back to Build
               </Button>
             </div>
-            <div>
-              <h1 className="text-3xl font-bold text-foreground">
-                {agent ? `Customize ${agent.name}` : "Chatbot Customization"}
-              </h1>
-              <p className="text-muted-foreground mt-2">
-                {agent
-                  ? "Customize the UI appearance of your agent"
-                  : "Design your perfect chatbot interface"}
-              </p>
-            </div>
           </div>
 
-          <section>
-            <Tabs defaultValue="design" className="w-full">
-              <div className="mb-6 flex items-center justify-between gap-3">
-                <TabsList className="bg-background border border-border">
-                  <TabsTrigger
-                    value="design"
-                    className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
-                  >
-                    Design & Preview
-                  </TabsTrigger>
-                </TabsList>
+          {/* Main Content */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {/* Left Panel - Customization */}
+            <div className="space-y-6">
+              {/* Customization Panel */}
+              <motion.article className="group relative rounded-2xl border bg-card/20 text-card-foreground p-6 shadow-sm hover:shadow-md transition">
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-xs bg-muted/50 text-muted-foreground px-2 py-0.5 rounded-full">
+                    Customization Panel
+                  </span>
+                  <div className="text-muted-foreground transition-colors duration-200 group-hover:text-primary">
+                    <Bot size={20} />
+                  </div>
+                </div>
+
+                <div className="space-y-6">
+                  <SettingsPanel
+                    config={settingsConfig}
+                    onAvatarUpload={async (file: File) => {
+                      try {
+                        // Upload to Supabase storage
+                        const fileExt = file.name.split(".").pop();
+                        const fileName = `${Date.now()}.${fileExt}`;
+                        const filePath = fileName;
+
+                        // Get authenticated client for storage operations
+                        const token = await getToken();
+                        const client = await getAuthenticatedClient(token);
+
+                        const { data: uploadData, error: uploadError } =
+                          await client.storage
+                            .from("avatars")
+                            .upload(filePath, file, { upsert: false });
+
+                        if (uploadError) {
+                          console.error("Avatar upload error:", uploadError);
+                          toast.error("Failed to upload avatar");
+                          return;
+                        }
+
+                        const {
+                          data: { publicUrl },
+                        } = client.storage
+                          .from("avatars")
+                          .getPublicUrl(filePath);
+
+                        // Set avatar URL back into form
+                        setValue("avatar_url", publicUrl, {
+                          shouldDirty: true,
+                        });
+
+                        // Force a re-render by updating the avatar state
+                        // This will update the settingsConfig since it depends on avatarUrl
+                        setValue("avatar_url", publicUrl, {
+                          shouldDirty: true,
+                        });
+
+                        // Debug: Log the avatar update
+                        console.log("Avatar uploaded successfully:", publicUrl);
+                        console.log(
+                          "Form avatar_url value:",
+                          watch("avatar_url")
+                        );
+                        console.log(
+                          "Settings config avatar:",
+                          settingsConfig.avatar
+                        );
+
+                        toast.success("Avatar uploaded successfully");
+                      } catch (e) {
+                        console.error("Avatar upload error:", e);
+                        toast.error(
+                          "Failed to upload avatar. Please try again."
+                        );
+                      }
+                    }}
+                    onConfigChange={cfg => {
+                      console.log("Settings panel config change:", cfg);
+                      console.log("Text color changed to:", cfg.textColor);
+
+                      // Map settings panel changes back to form values
+                      setValue("chat_bg", cfg.backgroundColor, {
+                        shouldDirty: true,
+                      });
+                      setValue("border_color", cfg.accentColor, {
+                        shouldDirty: true,
+                      });
+                      setValue("user_msg_color", cfg.primaryColor, {
+                        shouldDirty: true,
+                      });
+                      setValue("bot_msg_color", cfg.textColor, {
+                        shouldDirty: true,
+                      });
+                      setIsDarkMode(cfg.theme === "dark");
+
+                      // Update UI settings
+                      setBorderRadius(cfg.borderRadius);
+                      setFontSize(cfg.fontSize);
+                      setFontFamily(cfg.fontFamily);
+                      setPosition(cfg.position);
+                      setWelcomeMessageState(cfg.welcomeMessage);
+                      setPlaceholderState(cfg.placeholder);
+                      setShowTypingIndicatorState(cfg.showTypingIndicator);
+                      setEnableSoundsState(cfg.enableSounds);
+                      setAnimationSpeedState(
+                        (cfg.animationSpeed as "slow" | "normal" | "fast") ||
+                          "normal"
+                      );
+
+                      // Update other settings
+                      if (cfg.avatar !== avatarUrl) {
+                        setValue("avatar_url", cfg.avatar, {
+                          shouldDirty: true,
+                        });
+                      }
+
+                      // Update form state immediately for real-time preview
+                      // This ensures the watched values are updated
+                      const formData = {
+                        chat_bg: cfg.backgroundColor,
+                        border_color: cfg.accentColor,
+                        user_msg_color: cfg.primaryColor,
+                        bot_msg_color: cfg.textColor,
+                        avatar_url: cfg.avatar,
+                      };
+
+                      // Force form update
+                      Object.entries(formData).forEach(([key, value]) => {
+                        setValue(key as keyof ChatbotFormData, value, {
+                          shouldDirty: true,
+                        });
+                      });
+                    }}
+                    lockedFields={["name", "systemPrompt"]}
+                  />
+
+                  {/* Save Button */}
+                  <div className="mt-6 pt-6 border-t border-border">
+                    <Button
+                      onClick={handleSubmit(onSubmit)}
+                      disabled={saving}
+                      className="w-full h-11 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
+                    >
+                      <Save className="h-4 w-4 mr-2" />
+                      {saving ? "Creating..." : "Create & Save Chatbot"}
+                    </Button>
+                  </div>
+                </div>
+              </motion.article>
+            </div>
+
+            {/* Right Panel - Live Preview */}
+            <div className="space-y-6">
+              {/* Export Button */}
+              <motion.article className="group relative rounded-2xl border bg-card/20 text-card-foreground p-6 shadow-sm hover:shadow-md transition">
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-xs bg-muted/50 text-muted-foreground px-2 py-0.5 rounded-full">
+                    Export
+                  </span>
+                  <div className="text-muted-foreground transition-colors duration-200 group-hover:text-primary">
+                    <Code size={20} />
+                  </div>
+                </div>
+
+                <p className="text-sm font-thin text-muted-foreground mb-4">
+                  Export your chatbot code for website integration
+                </p>
+
                 <Button
                   variant="outline"
-                  className="flex items-center gap-2 shadow-sm bg-background border-border hover:bg-muted"
+                  className="w-full"
                   onClick={() => {
                     const currentData = {
                       id: "preview-" + Date.now(),
@@ -1045,209 +1227,30 @@ document.addEventListener('DOMContentLoaded', function() {
                     navigate("/export");
                   }}
                 >
-                  <Code className="h-4 w-4" />
+                  <Code className="h-4 w-4 mr-2" />
                   Export Code
                 </Button>
-              </div>
-              <TabsContent value="design">
-                <div className="grid lg:grid-cols-2 gap-8">
-                  {/* Customization Panel */}
-                  <Card className="shadow-lg border border-border">
-                    <CardHeader className="border-b border-border">
-                      <CardTitle className="flex items-center gap-3 text-xl font-semibold">
-                        <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
-                          <Palette className="h-5 w-5 text-primary" />
-                        </div>
-                        Customization Panel
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="p-6">
-                      <SettingsPanel
-                        config={settingsConfig}
-                        onAvatarUpload={async (file: File) => {
-                          try {
-                            // Upload to Supabase storage
-                            const fileExt = file.name.split(".").pop();
-                            const fileName = `${Date.now()}.${fileExt}`;
-                            const filePath = fileName;
+              </motion.article>
 
-                            // Get authenticated client for storage operations
-                            const token = await getToken();
-                            const client = await getAuthenticatedClient(token);
-
-                            const { data: uploadData, error: uploadError } =
-                              await client.storage
-                                .from("avatars")
-                                .upload(filePath, file, { upsert: false });
-
-                            if (uploadError) {
-                              console.error(
-                                "Avatar upload error:",
-                                uploadError
-                              );
-                              toast.error("Failed to upload avatar");
-                              return;
-                            }
-
-                            const {
-                              data: { publicUrl },
-                            } = client.storage
-                              .from("avatars")
-                              .getPublicUrl(filePath);
-
-                            // Set avatar URL back into form
-                            setValue("avatar_url", publicUrl, {
-                              shouldDirty: true,
-                            });
-
-                            // Force a re-render by updating the avatar state
-                            // This will update the settingsConfig since it depends on avatarUrl
-                            setValue("avatar_url", publicUrl, {
-                              shouldDirty: true,
-                            });
-
-                            // Debug: Log the avatar update
-                            console.log(
-                              "Avatar uploaded successfully:",
-                              publicUrl
-                            );
-                            console.log(
-                              "Form avatar_url value:",
-                              watch("avatar_url")
-                            );
-                            console.log(
-                              "Settings config avatar:",
-                              settingsConfig.avatar
-                            );
-
-                            toast.success("Avatar uploaded successfully");
-                          } catch (e) {
-                            console.error("Avatar upload error:", e);
-                            toast.error(
-                              "Failed to upload avatar. Please try again."
-                            );
-                          }
-                        }}
-                        onConfigChange={cfg => {
-                          console.log("Settings panel config change:", cfg);
-                          console.log("Text color changed to:", cfg.textColor);
-
-                          // Map settings panel changes back to form values
-                          setValue("chat_bg", cfg.backgroundColor, {
-                            shouldDirty: true,
-                          });
-                          setValue("border_color", cfg.accentColor, {
-                            shouldDirty: true,
-                          });
-                          setValue("user_msg_color", cfg.primaryColor, {
-                            shouldDirty: true,
-                          });
-                          setValue("bot_msg_color", cfg.textColor, {
-                            shouldDirty: true,
-                          });
-                          setIsDarkMode(cfg.theme === "dark");
-
-                          // Update UI settings
-                          setBorderRadius(cfg.borderRadius);
-                          setFontSize(cfg.fontSize);
-                          setFontFamily(cfg.fontFamily);
-                          setPosition(cfg.position);
-                          setWelcomeMessageState(cfg.welcomeMessage);
-                          setPlaceholderState(cfg.placeholder);
-                          setShowTypingIndicatorState(cfg.showTypingIndicator);
-                          setEnableSoundsState(cfg.enableSounds);
-                          setAnimationSpeedState(
-                            (cfg.animationSpeed as
-                              | "slow"
-                              | "normal"
-                              | "fast") || "normal"
-                          );
-
-                          // Update other settings
-                          if (cfg.avatar !== avatarUrl) {
-                            setValue("avatar_url", cfg.avatar, {
-                              shouldDirty: true,
-                            });
-                          }
-
-                          // Update form state immediately for real-time preview
-                          // This ensures the watched values are updated
-                          const formData = {
-                            chat_bg: cfg.backgroundColor,
-                            border_color: cfg.accentColor,
-                            user_msg_color: cfg.primaryColor,
-                            bot_msg_color: cfg.textColor,
-                            avatar_url: cfg.avatar,
-                          };
-
-                          // Force form update
-                          Object.entries(formData).forEach(([key, value]) => {
-                            setValue(key as keyof ChatbotFormData, value, {
-                              shouldDirty: true,
-                            });
-                          });
-                        }}
-                        lockedFields={["name", "systemPrompt"]}
-                      />
-
-                      {/* Save Button */}
-                      <div className="mt-6 pt-6 border-t border-border">
-                        <Button
-                          onClick={handleSubmit(onSubmit)}
-                          disabled={saving}
-                          className="w-full h-11 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
-                        >
-                          <Save className="h-4 w-4 mr-2" />
-                          {saving ? "Creating..." : "Create & Save Chatbot"}
-                        </Button>
-                      </div>
-                    </CardContent>
-                  </Card>
-
-                  {/* Live Preview */}
-                  <div className="relative">
-                    <div className="mb-4">
-                      <h3 className="text-lg font-semibold text-foreground mb-2">
-                        Live Preview
-                      </h3>
-                      <p className="text-muted-foreground text-sm">
-                        See your changes in real-time
-                      </p>
-                    </div>
-
-                    <AnimatePresence mode="wait">
-                      {loading ? (
-                        <motion.div
-                          key="loading"
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          exit={{ opacity: 0 }}
-                          className="flex items-center justify-center h-[600px] bg-muted/50 border border-border rounded-lg"
-                        >
-                          <div className="text-center">
-                            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
-                            <p className="text-muted-foreground">
-                              Loading preview...
-                            </p>
-                          </div>
-                        </motion.div>
-                      ) : (
-                        <motion.div
-                          key="preview"
-                          initial={{ opacity: 0, scale: 0.95 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          transition={{ duration: 0.5 }}
-                          className="bg-muted/50 border border-border rounded-lg p-4"
-                        >
-                          <ChatbotPreview config={settingsConfig} />
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+              {/* Live Preview */}
+              <div className="group relative rounded-2xl border bg-card/20 text-card-foreground p-6 shadow-sm hover:shadow-md transition">
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-xs bg-muted/50 text-muted-foreground px-2 py-0.5 rounded-full">
+                    Live Preview
+                  </span>
+                  <div className="text-muted-foreground transition-colors duration-200 group-hover:text-primary">
+                    <MessageCircle size={20} />
                   </div>
                 </div>
-              </TabsContent>
-            </Tabs>
-          </section>
+
+                <p className="text-sm font-thin text-muted-foreground mb-4">
+                  See your changes in real-time
+                </p>
+
+                <ChatbotPreview config={settingsConfig} />
+              </div>
+            </div>
+          </div>
         </main>
       </div>
     </div>
